@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="ChartCraft logo mark">
+  <title>ChartCraft — chart wheel, crescent moon and star</title>
+  <defs>
+    <linearGradient id="cc-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E08B"/>
+      <stop offset="38%" stop-color="#D4AF37"/>
+      <stop offset="72%" stop-color="#A87F24"/>
+      <stop offset="100%" stop-color="#F1D27B"/>
+    </linearGradient>
+  </defs>
+  <g id="chartcraft-mark" fill="none">
+    <!-- Chart-wheel rings -->
+    <circle cx="120" cy="120" r="103" stroke="url(#cc-gold)" stroke-width="8"/>
+    <circle cx="120" cy="120" r="85" stroke="#C9A227" stroke-opacity="0.8" stroke-width="3"/>
+    <!-- 12 zodiac division ticks -->
+    <g stroke="#D4AF37" stroke-width="4" stroke-linecap="round">
+      <line x1="208.5" y1="120" x2="217" y2="120"/>
+      <line x1="196.6" y1="164.3" x2="204" y2="168.5"/>
+      <line x1="164.3" y1="196.6" x2="168.5" y2="204"/>
+      <line x1="120" y1="208.5" x2="120" y2="217"/>
+      <line x1="75.7" y1="196.6" x2="71.5" y2="204"/>
+      <line x1="43.4" y1="164.3" x2="36" y2="168.5"/>
+      <line x1="31.5" y1="120" x2="23" y2="120"/>
+      <line x1="43.4" y1="75.7" x2="36" y2="71.5"/>
+      <line x1="75.7" y1="43.4" x2="71.5" y2="36"/>
+      <line x1="120" y1="31.5" x2="120" y2="23"/>
+      <line x1="164.3" y1="43.4" x2="168.5" y2="36"/>
+      <line x1="196.6" y1="75.7" x2="204" y2="71.5"/>
+    </g>
+    <!-- Crescent moon (outer circle minus offset circle, even-odd) -->
+    <path fill="url(#cc-gold)" fill-rule="evenodd" stroke="none"
+          d="M58 120a48 48 0 1 0 96 0a48 48 0 1 0-96 0M79 110a45 45 0 1 0 90 0a45 45 0 1 0-90 0"/>
+    <!-- Four-point star in the crescent's hollow -->
+    <path fill="url(#cc-gold)" stroke="none"
+          d="M148 98Q153.5 112.5 168 118Q153.5 123.5 148 138Q142.5 123.5 128 118Q142.5 112.5 148 98Z"/>
+  </g>
+</svg>
