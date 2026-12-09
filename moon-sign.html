@@ -18,11 +18,17 @@ gtag('config', 'G-NEXMLR23T4');
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/moon-sign.html">
 <meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap nav">
-  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
   <nav>
     <a href="birth-chart.html">Birth Chart</a>
     <a href="moon-sign.html">Moon Sign</a>
@@ -30,6 +36,7 @@ gtag('config', 'G-NEXMLR23T4');
     <a href="synastry.html">Compatibility</a>
     <a href="about.html">About</a>
     <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
   </nav>
 </div></header>
 
@@ -79,7 +86,7 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <p class="eyebrow">The meaning</p>
     <h2>Why the Moon sign matters</h2>
     <div class="prose">
@@ -88,12 +95,23 @@ gtag('config', 'G-NEXMLR23T4');
       <p>The Moon crosses a whole sign in about two and a half days and can change sign partway through a single calendar day. That is why date-range tables for Moon signs are unreliable, and why this calculator asks for your birth time and place: they decide which side of a boundary your Moon falls on. If you don't know your time, we calculate for midday and tell you honestly when your Moon sign could be the neighbouring one instead.</p>
     </div>
   </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="life-path.html"><h3>Life Path Number</h3><p>Numerology’s core number from your birth date, with master numbers 11, 22 and 33 handled properly.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="synastry.html"><h3>Compatibility Reading</h3><p>Two birth dates, four planet pairs, one honest score out of 100.</p><span class="rel-go">Try it free →</span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">The Moon changed sign on my birthday — which one is mine?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>It depends on the time of day you were born: the Moon belongs to the earlier sign before the change and the later sign after it. If you use the “I don’t know my birth time” option, this calculator checks both ends of your birth date and <strong>tells you plainly when both answers are possible</strong>. A birth record or family memory of the time settles it.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why can’t a date-range table just tell me my Moon sign?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>The Moon crosses a sign in about two and a half days and does not respect calendar midnights — it can change sign at 3 a.m. or 9 p.m. A table printed for a whole month has to guess. A calculator that knows your birth moment and timezone does not.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my birth data kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. The calculation runs <strong>in your browser</strong>: your date, time and place are never uploaded, stored, or written to cookies. There is no account and nothing to sign up for.</p></div></div></div>
+</div></section>
 </main>
 
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
       <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
     </div>
     <div class="foot-col"><h4>Calculators</h4>

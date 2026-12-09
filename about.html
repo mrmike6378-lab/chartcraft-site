@@ -18,11 +18,17 @@ gtag('config', 'G-NEXMLR23T4');
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/about.html">
 <meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap nav">
-  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
   <nav>
     <a href="birth-chart.html">Birth Chart</a>
     <a href="moon-sign.html">Moon Sign</a>
@@ -30,6 +36,7 @@ gtag('config', 'G-NEXMLR23T4');
     <a href="synastry.html">Compatibility</a>
     <a href="about.html">About</a>
     <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
   </nav>
 </div></header>
 
@@ -40,9 +47,9 @@ gtag('config', 'G-NEXMLR23T4');
     <p class="lede">A small independent project building astrology calculators the way they should be built: real astronomy first, original writing second, and no sign-up wall anywhere.</p>
   </div>
 
-  <section>
+  <section class="reveal">
     <div class="split">
-      <img src="assets/img/about-desk.jpg" alt="An astrologer's desk from above: paper star charts, a brass armillary sphere and an open notebook in warm candlelight" loading="lazy">
+      <img src="assets/img/workspace-desk.jpg" alt="An astrologer's desk photographed from above: a printed chart wheel, brass astrolabe and compass, an open notebook and candlelight" loading="lazy">
       <div class="editor">
         <div class="avatar">✶</div>
         <div>
@@ -53,7 +60,7 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <p class="eyebrow">Principles</p>
     <h2>What we believe</h2>
     <div class="steps">
@@ -69,7 +76,7 @@ gtag('config', 'G-NEXMLR23T4');
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
       <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
     </div>
     <div class="foot-col"><h4>Calculators</h4>

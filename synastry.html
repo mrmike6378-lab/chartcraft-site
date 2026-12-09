@@ -18,11 +18,17 @@ gtag('config', 'G-NEXMLR23T4');
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/synastry.html">
 <meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap nav">
-  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
   <nav>
     <a href="birth-chart.html">Birth Chart</a>
     <a href="moon-sign.html">Moon Sign</a>
@@ -30,6 +36,7 @@ gtag('config', 'G-NEXMLR23T4');
     <a href="synastry.html">Compatibility</a>
     <a href="about.html">About</a>
     <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
   </nav>
 </div></header>
 
@@ -40,6 +47,12 @@ gtag('config', 'G-NEXMLR23T4');
     <p class="lede">Real compatibility is not "Aries + Leo = good". It lives in four different layers of two charts: how your core selves fit (Sun), how your emotional rhythms fit (Moon), how you love (Venus), and how your energy and desire interact (Mars). Enter two birth dates for a quick date-based reading of all four layers.</p>
     <p class="hint">This is a <strong>quick date-based reading</strong>: signs are calculated for midday UTC on each birth date, without birth times or places. The Sun, Venus and Mars signs are date-stable for most birthdays; the Moon can occasionally sit in the neighbouring sign. For a full synastry with birth times, each person's <a href="birth-chart.html">birth chart</a> is the place to start.</p>
   </div>
+
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-synastry.jpg" alt="Two printed birth chart wheels overlapping on a dark wooden desk beside a brass compass, in warm candlelight" loading="lazy">
+    <figcaption>A full synastry compares two complete charts — this reading starts with the four pairs that matter most.</figcaption>
+  </figure>
 
   <section style="padding-top:10px">
     <div class="toolbox">
@@ -66,19 +79,30 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <p class="eyebrow">Reading the result</p>
     <h2>How to read this score</h2>
     <div class="prose">
       <p>Each planet pair is compared by the relationship between the two signs: the same sign, signs of the same element, supportive angles, the friction of a square, and the magnetic pull of opposites. The Moon and Sun pairs count most, because emotional rhythm and core identity shape daily life together; Venus shapes affection and values; Mars shapes energy, conflict style and physical spark. A high score means the defaults align — life together takes less translation. A lower score does not mean "doomed": it means the relationship's growth edge is visible right in the chart, and many long, happy pairings score in the middle because contrast is also a form of chemistry.</p>
     </div>
   </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="moon-sign.html"><h3>Moon Sign Calculator</h3><p>The sign that rules your feelings — it changes every 2½ days, so it has to be calculated.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="life-path.html"><h3>Life Path Number</h3><p>Numerology’s core number from your birth date, with master numbers 11, 22 and 33 handled properly.</p><span class="rel-go">Try it free →</span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why does this only ask for birth dates, not times?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>This is a <strong>quick date-based reading</strong>: signs are calculated for midday UTC on each date. Sun, Venus and Mars signs are stable across almost every birthday; the Moon can occasionally sit in the neighbouring sign, which is why a full synastry — starting from each person’s complete <a href="birth-chart.html">birth chart</a> — goes deeper.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">We scored low. Are we incompatible?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>No score can decide that, and this one doesn’t try to. A lower score highlights where two charts rub — the growth edge of the pairing — and many long, happy relationships score in the middle, because contrast is also chemistry. Read the per-pair breakdown, treat it as a conversation starter, and remember the whole reading is for entertainment and self-reflection.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Are our birth dates kept or shared?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Neither. Both dates are crunched <strong>in your browser</strong> and never uploaded, stored or shared. The names are optional labels for the result and leave the page only when you do.</p></div></div></div>
+</div></section>
 </main>
 
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
       <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
     </div>
     <div class="foot-col"><h4>Calculators</h4>

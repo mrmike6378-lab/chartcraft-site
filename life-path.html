@@ -18,11 +18,17 @@ gtag('config', 'G-NEXMLR23T4');
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/life-path.html">
 <meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap nav">
-  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
   <nav>
     <a href="birth-chart.html">Birth Chart</a>
     <a href="moon-sign.html">Moon Sign</a>
@@ -30,6 +36,7 @@ gtag('config', 'G-NEXMLR23T4');
     <a href="synastry.html">Compatibility</a>
     <a href="about.html">About</a>
     <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
   </nav>
 </div></header>
 
@@ -39,6 +46,12 @@ gtag('config', 'G-NEXMLR23T4');
     <h1>Life Path Number Calculator</h1>
     <p class="lede">In numerology, your Life Path number is the single most important number in your chart. It is derived from your full birth date and is said to describe your natural talents, your recurring lessons and the direction your life keeps pulling you toward. Enter your birth date — the calculation, including the master numbers 11, 22 and 33, is done properly below.</p>
   </div>
+
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-life-path.jpg" alt="Close-up photograph of an antique brass astrolabe with finely engraved numbers, resting on aged paper in candlelight" loading="lazy">
+    <figcaption>Before calculators, numbers like these were worked out by hand against instruments like this astrolabe.</figcaption>
+  </figure>
 
   <section style="padding-top:10px">
     <div class="toolbox">
@@ -63,7 +76,7 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <p class="eyebrow">The method</p>
     <h2>How the Life Path number is calculated</h2>
     <div class="prose">
@@ -72,12 +85,23 @@ gtag('config', 'G-NEXMLR23T4');
       <p><strong>1</strong> independence · <strong>2</strong> diplomacy · <strong>3</strong> expression · <strong>4</strong> building · <strong>5</strong> freedom · <strong>6</strong> care · <strong>7</strong> depth · <strong>8</strong> mastery · <strong>9</strong> compassion · <strong>11</strong> illumination · <strong>22</strong> the master builder · <strong>33</strong> the master teacher. Run the calculator above to read the full interpretation for yours.</p>
     </div>
   </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="moon-sign.html"><h3>Moon Sign Calculator</h3><p>The sign that rules your feelings — it changes every 2½ days, so it has to be calculated.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="synastry.html"><h3>Compatibility Reading</h3><p>Two birth dates, four planet pairs, one honest score out of 100.</p><span class="rel-go">Try it free →</span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why do other calculators give me a different number?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Usually because of two choices: whether the month, day and year are reduced <em>separately</em> before combining, and whether master numbers are kept. This calculator reduces each part separately and <strong>keeps 11, 22 and 33 at every stage</strong> — the method used by most modern numerology texts — and it shows you the full working under your result, so you can check every step.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What exactly is a master number?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>In numerology, 11, 22 and 33 are not reduced to a single digit, because they are read as intensified versions of their root numbers (2, 4 and 6): 11 the illuminator, 22 the master builder, 33 the master teacher. If your date reduces to one of them, it stays — here, and in the interpretation you’ll read.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my birth date stored anywhere?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>No. The arithmetic happens <strong>in your browser</strong> the moment you press the button; your birth date is never uploaded or stored, and there is no account to hold it.</p></div></div></div>
+</div></section>
 </main>
 
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
       <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
     </div>
     <div class="foot-col"><h4>Calculators</h4>

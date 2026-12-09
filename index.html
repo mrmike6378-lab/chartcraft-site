@@ -19,11 +19,17 @@ gtag('config', 'G-NEXMLR23T4');
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/">
 <meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap nav">
-  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
   <nav>
     <a href="birth-chart.html">Birth Chart</a>
     <a href="moon-sign.html">Moon Sign</a>
@@ -31,11 +37,12 @@ gtag('config', 'G-NEXMLR23T4');
     <a href="synastry.html">Compatibility</a>
     <a href="about.html">About</a>
     <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
   </nav>
 </div></header>
 
 <main>
-  <div class="hero"><div class="wrap">
+  <div class="hero"><img class="hero-bg" src="assets/img/hero-milkyway.jpg" alt="" aria-hidden="true" fetchpriority="high"><canvas id="starfield" aria-hidden="true"></canvas><div class="wrap">
     <p class="eyebrow">Free astrology calculators</p>
     <h1>Your chart was written in <em>your exact birth moment</em></h1>
     <p class="lede">Free calculators that compute your real chart — Sun, Moon, Rising and more — from your birth date, time and place. No sign-up, no generic horoscopes: the result exists only for you.</p>
@@ -52,7 +59,44 @@ gtag('config', 'G-NEXMLR23T4');
   </div></div>
 
   <div class="wrap">
-  <section>
+  <section class="reveal" style="padding-top:30px">
+    <div class="sun-widget">
+      <div>
+        <p class="eyebrow">Try it now · 5 seconds</p>
+        <h2>Find your Sun sign</h2>
+        <p style="color:var(--muted);margin:0">Your Sun sign is the one in the horoscope columns — set by your birthday alone. Pick your birth date and see yours instantly. But it is only one piece of your chart: your Moon and Rising signs need your exact birth time and place.</p>
+        <div class="sw-form">
+          <div class="sw-field"><label for="sun-date">Your birth date</label><input type="date" id="sun-date" min="1900-01-01" max="2100-12-31"></div>
+          <div><button class="btn" type="button" id="sun-btn">Show my Sun sign</button></div>
+        </div>
+        <p class="hint" style="margin-top:12px">Born on the first or last day of a sign? The day a sign begins can shift slightly from year to year — the full calculator uses your exact birth moment, so run it for the definitive answer.</p>
+      </div>
+      <div class="sw-result">
+        <div id="sun-placeholder"><div class="sw-glyph">☉</div><p class="sw-ph">Your Sun sign will appear here — instantly, and without leaving this page.</p></div>
+        <div id="sun-result" class="hidden">
+          <div class="sw-glyph" id="sun-glyph"></div>
+          <p style="color:var(--muted);margin:0">Your Sun sign is</p>
+          <div class="sw-name" id="sun-name"></div>
+          <div class="sw-dates" id="sun-dates"></div>
+          <span class="sw-el" id="sun-element"></span>
+          <p class="sw-trait" id="sun-trait"></p>
+          <a class="btn ghost" href="birth-chart.html">Now my full birth chart →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top:0">
+    <div class="stats">
+      <div class="stat"><span class="num count-up" data-count="4">0</span><span class="lbl">free calculators</span></div>
+      <div class="stat"><span class="num count-up" data-count="6">0</span><span class="lbl">placements in every birth chart</span></div>
+      <div class="stat"><span class="num count-up" data-count="24" data-suffix="/24">0</span><span class="lbl">published-chart accuracy checks passed</span></div>
+      <div class="stat"><span class="num count-up" data-count="0">0</span><span class="lbl">birth details uploaded — ever</span></div>
+    </div>
+  </section>
+
+
+  <section class="reveal">
     <div class="proof">
       <div class="proof-main">
         <p class="eyebrow">A real result, not a promise</p>
@@ -66,7 +110,7 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <p class="eyebrow">The calculators</p>
     <h2>Start with the question you came for</h2>
     <div class="grid">
@@ -97,7 +141,19 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section id="how">
+<section class="reveal">
+    <p class="eyebrow">A sample result</p>
+    <h2>What a real result looks like</h2>
+    <div class="trio">
+      <div class="placement"><div class="pl-glyph">☉</div><div class="pl-role">Sun</div><div class="pl-sign">Pisces</div><div class="pl-deg">23° 30′</div></div>
+      <div class="placement"><div class="pl-glyph">☽</div><div class="pl-role">Moon</div><div class="pl-sign">Sagittarius</div><div class="pl-deg">Fire sign</div></div>
+      <div class="placement"><div class="pl-glyph">↑</div><div class="pl-role">Rising</div><div class="pl-sign">Cancer</div><div class="pl-deg">Water sign</div></div>
+    </div>
+    <p class="sample-cap"><strong>Sample — Albert Einstein’s chart</strong>, born 14 March 1879 at 11:30 in Ulm, Germany. These are his real placements, computed with the same engine as the calculator on this page and matched against his published chart in our validation testing. Yours will be just as specific — because it is computed from your exact birth moment, not picked from a table.</p>
+    <p style="margin-top:14px"><a class="btn" href="birth-chart.html">Run your own chart — free</a></p>
+  </section>
+
+    <section id="how" class="reveal">
     <p class="eyebrow">The method</p>
     <h2>How it works</h2>
     <div class="steps">
@@ -107,7 +163,24 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+<section class="reveal">
+    <p class="eyebrow">The zodiac</p>
+    <h2>Explore the 12 signs</h2>
+    <figure class="band signs-band">
+      <img class="img-band" src="assets/img/signs-atlas.jpg" alt="An antique celestial atlas page: a golden zodiac chart engraved on deep indigo-purple paper" loading="lazy">
+    </figure>
+    <div class="signs-grid"><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♈</span><span class="sg-name">Aries</span><span class="sg-dates">Mar 21 – Apr 19</span><span class="sg-meta">Fire · ruled by Mars</span><span class="sg-keys">Bold · Driven · Pioneering</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♉</span><span class="sg-name">Taurus</span><span class="sg-dates">Apr 20 – May 20</span><span class="sg-meta">Earth · ruled by Venus</span><span class="sg-keys">Steady · Sensual · Loyal</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♊</span><span class="sg-name">Gemini</span><span class="sg-dates">May 21 – Jun 20</span><span class="sg-meta">Air · ruled by Mercury</span><span class="sg-keys">Curious · Quick · Versatile</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♋</span><span class="sg-name">Cancer</span><span class="sg-dates">Jun 21 – Jul 22</span><span class="sg-meta">Water · ruled by Moon</span><span class="sg-keys">Protective · Intuitive · Devoted</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♌</span><span class="sg-name">Leo</span><span class="sg-dates">Jul 23 – Aug 22</span><span class="sg-meta">Fire · ruled by Sun</span><span class="sg-keys">Radiant · Generous · Proud</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♍</span><span class="sg-name">Virgo</span><span class="sg-dates">Aug 23 – Sep 22</span><span class="sg-meta">Earth · ruled by Mercury</span><span class="sg-keys">Precise · Helpful · Analytical</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♎</span><span class="sg-name">Libra</span><span class="sg-dates">Sep 23 – Oct 22</span><span class="sg-meta">Air · ruled by Venus</span><span class="sg-keys">Diplomatic · Aesthetic · Fair-minded</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♏</span><span class="sg-name">Scorpio</span><span class="sg-dates">Oct 23 – Nov 21</span><span class="sg-meta">Water · ruled by Pluto</span><span class="sg-keys">Intense · Private · Determined</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♐</span><span class="sg-name">Sagittarius</span><span class="sg-dates">Nov 22 – Dec 21</span><span class="sg-meta">Fire · ruled by Jupiter</span><span class="sg-keys">Honest · Restless · Philosophical</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♑</span><span class="sg-name">Capricorn</span><span class="sg-dates">Dec 22 – Jan 19</span><span class="sg-meta">Earth · ruled by Saturn</span><span class="sg-keys">Ambitious · Patient · Pragmatic</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♒</span><span class="sg-name">Aquarius</span><span class="sg-dates">Jan 20 – Feb 18</span><span class="sg-meta">Air · ruled by Uranus</span><span class="sg-keys">Original · Humane · Independent</span></a><a class="sign-card" href="birth-chart.html"><span class="sg-glyph">♓</span><span class="sg-name">Pisces</span><span class="sg-dates">Feb 19 – Mar 20</span><span class="sg-meta">Water · ruled by Neptune</span><span class="sg-keys">Compassionate · Dreamy · Adaptable</span></a></div>
+    <p class="hint" style="margin-top:14px">Every chart contains all twelve signs — the question is which ones your planets landed in. Tap any sign to calculate your own chart.</p>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">The cast</p>
+    <h2>The planets in your chart</h2>
+    <div class="planets"><div class="planet"><span class="pl-g">☉</span><span class="pl-n">Sun</span><span class="pl-m">Core identity &amp; vitality</span></div><div class="planet"><span class="pl-g">☽</span><span class="pl-n">Moon</span><span class="pl-m">Emotions, instincts &amp; comfort</span></div><div class="planet"><span class="pl-g">☿</span><span class="pl-n">Mercury</span><span class="pl-m">Mind &amp; communication</span></div><div class="planet"><span class="pl-g">♀</span><span class="pl-n">Venus</span><span class="pl-m">Love, beauty &amp; values</span></div><div class="planet"><span class="pl-g">♂</span><span class="pl-n">Mars</span><span class="pl-m">Drive, desire &amp; courage</span></div><div class="planet"><span class="pl-g">♃</span><span class="pl-n">Jupiter</span><span class="pl-m">Growth, luck &amp; meaning</span></div><div class="planet"><span class="pl-g">♄</span><span class="pl-n">Saturn</span><span class="pl-m">Structure, patience &amp; lessons</span></div><div class="planet"><span class="pl-g">↑</span><span class="pl-n">Rising</span><span class="pl-m">The face you show the world</span></div></div>
+    <p class="hint">ChartCraft calculates your Sun, Moon, Mercury, Venus, Mars and Rising signs. Jupiter and Saturn complete the traditional picture — they are included here so you can read any chart you come across.</p>
+  </section>
+
+    <section class="reveal">
     <p class="eyebrow">Why not a horoscope?</p>
     <h2>Why a calculator, not a horoscope column?</h2>
     <div class="prose">
@@ -116,7 +189,32 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+<section class="reveal">
+    <div class="split">
+      <img src="assets/img/workspace-desk.jpg" alt="An astrologer's desk photographed from above: a printed chart wheel, brass instruments and an open notebook in warm candlelight" loading="lazy">
+      <div>
+        <p class="eyebrow">The craft</p>
+        <h2>Real astronomy, written out in plain language</h2>
+        <div class="prose">
+          <p>For centuries a chart was drawn by hand, from ephemeris tables, at a desk like this one. The craft has not changed — only the arithmetic has moved into software. ChartCraft computes the same positions a careful astrologer would look up, then does the part software usually skips: <strong>explaining what each placement means, in words anyone can follow.</strong></p>
+          <p>No account, no email wall, and nothing you type is sent anywhere — the whole calculation happens on your own device, the modern equivalent of the chart never leaving the desk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">How accurate are these calculators?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>The positions are computed with a <strong>precision astronomy engine</strong> — the same class of mathematics used by professional chart software, not date-range tables. In development testing we validated the engine against published reference charts: <strong>24 of 24 checks passed</strong>, covering Sun and Moon signs for seven published charts, Rising signs, daylight-saving and timezone cases, and a sign-boundary case reproduced to about one arcminute. That accuracy is about the astronomy; the interpretations are offered for entertainment and self-reflection.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">I don’t know my birth time. Can I still use the calculators?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Yes. Tick the “I don’t know my birth time” box: your Sun, Mercury, Venus and Mars signs will still be right in the great majority of cases, your Moon sign is calculated for midday and <strong>flagged honestly if the Moon changed sign on your birthday</strong>, and the Rising sign — which genuinely needs a time — is left out rather than guessed.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What happens to the birth details I enter?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p><strong>Nothing leaves your device.</strong> Every calculation runs in your own web browser; the dates, times and places you enter are never transmitted to or stored on a server, and they are not written to cookies or local storage. Close the tab and they are gone.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why is my Moon sign different from the one in a magazine table?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Because the Moon moves fast: it crosses a whole sign in about two and a half days and can change sign partway through a single day, so a printed date-range table cannot know which side of the boundary you were born on. This calculator uses your exact birth moment and your birthplace’s timezone — <a href="moon-sign.html">try it here</a>.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is astrology scientifically proven?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>No — and we won’t pretend otherwise. The astronomy on this page (where the planets actually were) is real and carefully checked; the meanings astrologers read into those positions are a centuries-old tradition of storytelling and self-reflection, offered here for entertainment. Nothing on this site is a substitute for professional advice.</p></div></div></div>
+</div></section>
+
+    <section class="reveal">
     <div class="card"><div class="card-body editor">
       <div class="avatar">✶</div>
       <div>
@@ -132,7 +230,7 @@ gtag('config', 'G-NEXMLR23T4');
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
       <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
     </div>
     <div class="foot-col"><h4>Calculators</h4>

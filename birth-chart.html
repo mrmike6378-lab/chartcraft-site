@@ -18,11 +18,17 @@ gtag('config', 'G-NEXMLR23T4');
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/birth-chart.html">
 <meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="wrap nav">
-  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
   <nav>
     <a href="birth-chart.html">Birth Chart</a>
     <a href="moon-sign.html">Moon Sign</a>
@@ -30,6 +36,7 @@ gtag('config', 'G-NEXMLR23T4');
     <a href="synastry.html">Compatibility</a>
     <a href="about.html">About</a>
     <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
   </nav>
 </div></header>
 
@@ -78,7 +85,7 @@ gtag('config', 'G-NEXMLR23T4');
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <p class="eyebrow">The basics</p>
     <h2>What a birth chart actually is</h2>
     <div class="prose">
@@ -88,12 +95,23 @@ gtag('config', 'G-NEXMLR23T4');
       <p>Tick the "I don't know my birth time" box. Your Sun, Mercury, Venus and Mars signs will still be correct in the great majority of cases, and your Moon sign is calculated for midday, which is right for most birthdays — but the Moon can change sign during a day, and the Rising sign cannot be calculated at all without a time. Your results will say clearly which parts are certain and which are best estimates. If you later find your time (it is often printed on birth records), run the chart again and watch the Rising sign appear.</p>
     </div>
   </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="moon-sign.html"><h3>Moon Sign Calculator</h3><p>The sign that rules your feelings — it changes every 2½ days, so it has to be calculated.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="life-path.html"><h3>Life Path Number</h3><p>Numerology’s core number from your birth date, with master numbers 11, 22 and 33 handled properly.</p><span class="rel-go">Try it free →</span></a><a class="rel-card" href="synastry.html"><h3>Compatibility Reading</h3><p>Two birth dates, four planet pairs, one honest score out of 100.</p><span class="rel-go">Try it free →</span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What if I don’t know my birth time?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Tick the box and the chart is calculated for midday. Your Sun, Mercury, Venus and Mars signs stay correct in the great majority of cases; the Moon sign is right for most of the day but <strong>can</strong> be the neighbouring sign on some dates, and the result says so. The Rising sign is not shown at all — it cannot be calculated honestly without a time. Birth records often carry the time, so it is worth looking.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why does the Rising sign need my birthplace, not just the time?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>The ascendant is the sign rising on the eastern horizon where you were born. It depends on local sidereal time and latitude, so it changes roughly every two hours <em>and</em> differs from place to place — two babies born at the same clock time on different continents have different Rising signs.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">How accurate is this chart?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Positions come from a precision astronomy engine validated against published reference charts in development testing — <strong>24 of 24 checks passed</strong>, including both daylight-saving cases and a Sun sitting 0°12′ inside its sign, reproduced at 0°13′. One honest limit: births from before local standard time (roughly pre-1900) are approximate, because towns then kept local mean time.</p></div></div></div>
+</div></section>
 </main>
 
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
       <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
     </div>
     <div class="foot-col"><h4>Calculators</h4>
