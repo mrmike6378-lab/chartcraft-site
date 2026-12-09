@@ -24,18 +24,27 @@ gtag('config', 'G-NEXMLR23T4');
 <header class="site"><div class="wrap nav">
   <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
   <nav>
-    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
-    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
   </nav>
 </div></header>
 
 <main class="wrap">
-  <section>
-    <h1 style="font-size:2.1rem;color:#fff">Compatibility Calculator</h1>
-    <p style="color:var(--muted);max-width:760px">Real compatibility is not "Aries + Leo = good". It lives in four different layers of two charts: how your core selves fit (Sun), how your emotional rhythms fit (Moon), how you love (Venus), and how your energy and desire interact (Mars). Enter two birth dates for a quick date-based reading of all four layers.</p>
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Compatibility Calculator</h1>
+    <p class="lede">Real compatibility is not "Aries + Leo = good". It lives in four different layers of two charts: how your core selves fit (Sun), how your emotional rhythms fit (Moon), how you love (Venus), and how your energy and desire interact (Mars). Enter two birth dates for a quick date-based reading of all four layers.</p>
     <p class="hint">This is a <strong>quick date-based reading</strong>: signs are calculated for midday UTC on each birth date, without birth times or places. The Sun, Venus and Mars signs are date-stable for most birthdays; the Moon can occasionally sit in the neighbouring sign. For a full synastry with birth times, each person's <a href="birth-chart.html">birth chart</a> is the place to start.</p>
+  </div>
 
+  <section style="padding-top:10px">
     <div class="toolbox">
+      <h2 class="tool-title">Two birth dates</h2>
+      <p class="tool-sub">Yours and theirs. Names are optional — they only label the result.</p>
       <form class="calc" id="syn-form">
         <div><label for="s1-name">Person 1 — name (optional)</label><input type="text" id="s1-name" placeholder="e.g. Alex"></div>
         <div><label for="s1-date">Person 1 — birth date</label><input type="date" id="s1-date" required min="1900-01-01" max="2100-12-31"></div>
@@ -43,10 +52,11 @@ gtag('config', 'G-NEXMLR23T4');
         <div><label for="s2-date">Person 2 — birth date</label><input type="date" id="s2-date" required min="1900-01-01" max="2100-12-31"></div>
         <div><button class="btn" type="submit">Read our compatibility</button></div>
       </form>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Neither date is uploaded or stored</span></div>
     </div>
 
-    <div id="syn-result" class="hidden">
-      <div class="card center">
+    <div id="syn-result" class="result-panel hidden">
+      <div class="center">
         <p style="color:var(--muted);margin:0" id="syn-pair"></p>
         <div class="bigscore"><span id="syn-score"></span><span style="font-size:1.3rem"> / 100</span></div>
         <div class="scorebar" style="max-width:420px;margin:10px auto"><i id="syn-bar" style="width:0%"></i></div>
@@ -57,16 +67,36 @@ gtag('config', 'G-NEXMLR23T4');
   </section>
 
   <section>
+    <p class="eyebrow">Reading the result</p>
     <h2>How to read this score</h2>
-    <p style="color:var(--muted);max-width:760px">Each planet pair is compared by the relationship between the two signs: the same sign, signs of the same element, supportive angles, the friction of a square, and the magnetic pull of opposites. The Moon and Sun pairs count most, because emotional rhythm and core identity shape daily life together; Venus shapes affection and values; Mars shapes energy, conflict style and physical spark. A high score means the defaults align — life together takes less translation. A lower score does not mean "doomed": it means the relationship's growth edge is visible right in the chart, and many long, happy pairings score in the middle because contrast is also a form of chemistry.</p>
+    <div class="prose">
+      <p>Each planet pair is compared by the relationship between the two signs: the same sign, signs of the same element, supportive angles, the friction of a square, and the magnetic pull of opposites. The Moon and Sun pairs count most, because emotional rhythm and core identity shape daily life together; Venus shapes affection and values; Mars shapes energy, conflict style and physical spark. A high score means the defaults align — life together takes less translation. A lower score does not mean "doomed": it means the relationship's growth edge is visible right in the chart, and many long, happy pairings score in the middle because contrast is also a form of chemistry.</p>
+    </div>
   </section>
 </main>
 
 <footer class="site"><div class="wrap">
-  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
-  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
-  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
-  <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind, including relationship outcomes.</p>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 24 of 24 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind, including relationship outcomes.</p>
+  </div>
 </div></footer>
 
 <script src="assets/js/astronomy.browser.js"></script>

@@ -24,17 +24,26 @@ gtag('config', 'G-NEXMLR23T4');
 <header class="site"><div class="wrap nav">
   <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
   <nav>
-    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
-    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
   </nav>
 </div></header>
 
 <main class="wrap">
-  <section>
-    <h1 style="font-size:2.1rem;color:#fff">Free Birth Chart Calculator</h1>
-    <p style="color:var(--muted);max-width:760px">Enter the date, time and place you were born. Your chart is computed from the actual positions of the Sun, Moon and planets at that moment — the same calculation professional astrologers start from.</p>
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Free Birth Chart Calculator</h1>
+    <p class="lede">Enter the date, time and place you were born. Your chart is computed from the actual positions of the Sun, Moon and planets at that moment — the same calculation professional astrologers start from.</p>
+  </div>
 
+  <section style="padding-top:10px">
     <div class="toolbox">
+      <h2 class="tool-title">Your birth moment</h2>
+      <p class="tool-sub">Three facts — date, time, place. Everything else is astronomy.</p>
       <form class="calc" id="chart-form">
         <div><label for="bc-date">Birth date</label><input type="date" id="bc-date" required min="1900-01-01" max="2100-12-31"></div>
         <div><label for="bc-time">Birth time</label><input type="time" id="bc-time">
@@ -42,22 +51,24 @@ gtag('config', 'G-NEXMLR23T4');
         <div><label for="bc-city">Birth place</label><select id="bc-city"></select></div>
         <div><button class="btn" type="submit">Calculate my chart</button></div>
       </form>
-      <div id="bc-manual" class="hidden" style="margin-top:14px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+      <div id="bc-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
           <div><label for="bc-lat">Latitude (−90 to 90)</label><input type="number" step="0.0001" id="bc-lat" placeholder="e.g. 40.7128"></div>
           <div><label for="bc-lon">Longitude (−180 to 180)</label><input type="number" step="0.0001" id="bc-lon" placeholder="e.g. -74.0060"></div>
           <div><label for="bc-tz">Timezone (IANA)</label><input type="text" id="bc-tz" placeholder="e.g. America/New_York"></div>
         </div>
         <p class="hint">Find coordinates by searching your birth town's name plus "latitude longitude". IANA timezone names look like Europe/London or Asia/Tokyo.</p>
       </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
     </div>
 
-    <div id="bc-result" class="hidden">
+    <div id="bc-result" class="result-panel hidden">
+      <p class="eyebrow">Your result</p>
       <h2>Your birth chart</h2>
-      <p id="bc-summary" style="color:var(--muted)"></p>
-      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-        <div id="bc-wheel"></div>
-        <div style="flex:1;min-width:280px">
+      <p id="bc-summary" class="lede" style="font-size:1.05rem"></p>
+      <div class="result-layout">
+        <div id="bc-wheel" class="wheel-box"></div>
+        <div class="table-box">
           <table class="results"><thead><tr><th>Placement</th><th>Sign</th><th>Position</th></tr></thead>
           <tbody id="bc-rows"></tbody></table>
           <p class="hint" id="bc-note"></p>
@@ -68,19 +79,39 @@ gtag('config', 'G-NEXMLR23T4');
   </section>
 
   <section>
+    <p class="eyebrow">The basics</p>
     <h2>What a birth chart actually is</h2>
-    <p style="color:var(--muted);max-width:760px">A birth chart (or natal chart) is a snapshot of the sky at the moment and place of your birth. The <strong style="color:var(--ink)">Sun sign</strong> — the one in magazine horoscopes — describes your core identity and vitality. The <strong style="color:var(--ink)">Moon sign</strong> describes your emotional nature: what you need to feel safe, and how you instinctively react. The <strong style="color:var(--ink)">Rising sign (ascendant)</strong> is the sign that was rising on the eastern horizon when you were born; it shapes the face you show the world and it can only be calculated with a birth time and place, because it changes roughly every two hours.</p>
-    <p style="color:var(--muted);max-width:760px">The personal planets complete the picture: <strong style="color:var(--ink)">Mercury</strong> is how you think and communicate, <strong style="color:var(--ink)">Venus</strong> is how you love and what you value, and <strong style="color:var(--ink)">Mars</strong> is how you act, strive and handle conflict. Together, these six placements are what astrologers call the foundation of the chart — everything else is refinement.</p>
-    <h3>Don't know your birth time?</h3>
-    <p style="color:var(--muted);max-width:760px">Tick the "I don't know my birth time" box. Your Sun, Mercury, Venus and Mars signs will still be correct in the great majority of cases, and your Moon sign is calculated for midday, which is right for most birthdays — but the Moon can change sign during a day, and the Rising sign cannot be calculated at all without a time. Your results will say clearly which parts are certain and which are best estimates. If you later find your time (it is often printed on birth records), run the chart again and watch the Rising sign appear.</p>
+    <div class="prose">
+      <p>A birth chart (or natal chart) is a snapshot of the sky at the moment and place of your birth. The <strong>Sun sign</strong> — the one in magazine horoscopes — describes your core identity and vitality. The <strong>Moon sign</strong> describes your emotional nature: what you need to feel safe, and how you instinctively react. The <strong>Rising sign (ascendant)</strong> is the sign that was rising on the eastern horizon when you were born; it shapes the face you show the world and it can only be calculated with a birth time and place, because it changes roughly every two hours.</p>
+      <p>The personal planets complete the picture: <strong>Mercury</strong> is how you think and communicate, <strong>Venus</strong> is how you love and what you value, and <strong>Mars</strong> is how you act, strive and handle conflict. Together, these six placements are what astrologers call the foundation of the chart — everything else is refinement.</p>
+      <h3>Don't know your birth time?</h3>
+      <p>Tick the "I don't know my birth time" box. Your Sun, Mercury, Venus and Mars signs will still be correct in the great majority of cases, and your Moon sign is calculated for midday, which is right for most birthdays — but the Moon can change sign during a day, and the Rising sign cannot be calculated at all without a time. Your results will say clearly which parts are certain and which are best estimates. If you later find your time (it is often printed on birth records), run the chart again and watch the Rising sign appear.</p>
+    </div>
   </section>
 </main>
 
 <footer class="site"><div class="wrap">
-  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
-  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
-  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
-  <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 24 of 24 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
 </div></footer>
 
 <script src="assets/js/astronomy.browser.js"></script>

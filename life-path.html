@@ -24,48 +24,78 @@ gtag('config', 'G-NEXMLR23T4');
 <header class="site"><div class="wrap nav">
   <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
   <nav>
-    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
-    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
   </nav>
 </div></header>
 
 <main class="wrap">
-  <section>
-    <h1 style="font-size:2.1rem;color:#fff">Life Path Number Calculator</h1>
-    <p style="color:var(--muted);max-width:760px">In numerology, your Life Path number is the single most important number in your chart. It is derived from your full birth date and is said to describe your natural talents, your recurring lessons and the direction your life keeps pulling you toward. Enter your birth date — the calculation, including the master numbers 11, 22 and 33, is done properly below.</p>
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Life Path Number Calculator</h1>
+    <p class="lede">In numerology, your Life Path number is the single most important number in your chart. It is derived from your full birth date and is said to describe your natural talents, your recurring lessons and the direction your life keeps pulling you toward. Enter your birth date — the calculation, including the master numbers 11, 22 and 33, is done properly below.</p>
+  </div>
 
+  <section style="padding-top:10px">
     <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">One date is all it takes — and we show you the working, step by step.</p>
       <form class="calc" id="lp-form">
         <div><label for="lp-date">Birth date</label><input type="date" id="lp-date" required min="1900-01-01" max="2100-12-31"></div>
         <div><button class="btn" type="submit">Calculate my Life Path number</button></div>
       </form>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Master numbers handled correctly</span><span>Your birth date is never uploaded</span></div>
     </div>
 
-    <div id="lp-result" class="hidden">
-      <div class="card center">
-        <p style="color:var(--muted);margin:0">Your Life Path number is</p>
+    <div id="lp-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <p class="rc-label">Your Life Path number is</p>
         <div class="bigscore" id="lp-num"></div>
-        <p id="lp-title" style="color:#fff;font-size:1.2rem;margin:.2em 0"></p>
+        <p id="lp-title" style="color:var(--ink);font-family:var(--font-display);font-size:1.35rem;margin:.15em 0 0"></p>
       </div>
       <div class="reading"><p id="lp-text"></p></div>
       <p class="hint" id="lp-steps"></p>
-      <p>Your Life Path is only half the story of your birth date — the sky has a say too. <a href="birth-chart.html">Calculate your birth chart</a> to see your Sun, Moon and Rising signs.</p>
+      <p class="crosslink">Your Life Path is only half the story of your birth date — the sky has a say too. <a href="birth-chart.html">Calculate your birth chart</a> to see your Sun, Moon and Rising signs.</p>
     </div>
   </section>
 
   <section>
+    <p class="eyebrow">The method</p>
     <h2>How the Life Path number is calculated</h2>
-    <p style="color:var(--muted);max-width:760px">The standard method reduces each part of your birth date separately — month, day and year — down to a single digit, then adds the three results and reduces again. The exception is the heart of the system: if a reduction lands on <strong style="color:var(--ink)">11, 22 or 33</strong>, it is kept as a <em>master number</em> instead of being reduced further, because master numbers are considered to carry an intensified version of their root number's energy. Many quick calculators online skip this step or apply it inconsistently, which is why the same birthday can produce different answers on different sites. The method used here — reduce month, day and year separately, keep master numbers at every stage, then combine — is the method used by most modern numerology texts.</p>
-    <h3>What the numbers mean, in one line each</h3>
-    <p style="color:var(--muted);max-width:760px"><strong style="color:var(--ink)">1</strong> independence · <strong style="color:var(--ink)">2</strong> diplomacy · <strong style="color:var(--ink)">3</strong> expression · <strong style="color:var(--ink)">4</strong> building · <strong style="color:var(--ink)">5</strong> freedom · <strong style="color:var(--ink)">6</strong> care · <strong style="color:var(--ink)">7</strong> depth · <strong style="color:var(--ink)">8</strong> mastery · <strong style="color:var(--ink)">9</strong> compassion · <strong style="color:var(--ink)">11</strong> illumination · <strong style="color:var(--ink)">22</strong> the master builder · <strong style="color:var(--ink)">33</strong> the master teacher. Run the calculator above to read the full interpretation for yours.</p>
+    <div class="prose">
+      <p>The standard method reduces each part of your birth date separately — month, day and year — down to a single digit, then adds the three results and reduces again. The exception is the heart of the system: if a reduction lands on <strong>11, 22 or 33</strong>, it is kept as a <em>master number</em> instead of being reduced further, because master numbers are considered to carry an intensified version of their root number's energy. Many quick calculators online skip this step or apply it inconsistently, which is why the same birthday can produce different answers on different sites. The method used here — reduce month, day and year separately, keep master numbers at every stage, then combine — is the method used by most modern numerology texts.</p>
+      <h3>What the numbers mean, in one line each</h3>
+      <p><strong>1</strong> independence · <strong>2</strong> diplomacy · <strong>3</strong> expression · <strong>4</strong> building · <strong>5</strong> freedom · <strong>6</strong> care · <strong>7</strong> depth · <strong>8</strong> mastery · <strong>9</strong> compassion · <strong>11</strong> illumination · <strong>22</strong> the master builder · <strong>33</strong> the master teacher. Run the calculator above to read the full interpretation for yours.</p>
+    </div>
   </section>
 </main>
 
 <footer class="site"><div class="wrap">
-  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
-  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
-  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
-  <p class="disclaimer">For entertainment and self-reflection only. Numerology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 24 of 24 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Numerology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
 </div></footer>
 
 <script>

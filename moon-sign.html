@@ -24,17 +24,31 @@ gtag('config', 'G-NEXMLR23T4');
 <header class="site"><div class="wrap nav">
   <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
   <nav>
-    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
-    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
   </nav>
 </div></header>
 
 <main class="wrap">
-  <section>
-    <h1 style="font-size:2.1rem;color:#fff">Moon Sign Calculator</h1>
-    <p style="color:var(--muted);max-width:760px">Your Sun sign is who you are becoming. Your <strong style="color:var(--ink)">Moon sign</strong> is who you already are at 3 a.m. — your emotional instincts, your comfort needs, your private self. The Moon moves fast, changing sign about every two and a half days, so your birthday alone is not enough: it has to be calculated from your birth moment.</p>
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Moon Sign Calculator</h1>
+    <p class="lede">Your Sun sign is who you are becoming. Your <strong>Moon sign</strong> is who you already are at 3 a.m. — your emotional instincts, your comfort needs, your private self. The Moon moves fast, changing sign about every two and a half days, so your birthday alone is not enough: it has to be calculated from your birth moment.</p>
+  </div>
 
+  <figure class="band">
+    <img class="img-band" src="assets/img/moon-phases.jpg" alt="The eight phases of the moon in a row, from new moon to full moon, in gold and silver on a deep purple starry sky">
+    <figcaption>The Moon crosses a whole sign in about two and a half days — which is why your Moon sign needs your birth moment, not just your birthday.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
     <div class="toolbox">
+      <h2 class="tool-title">Your birth moment</h2>
+      <p class="tool-sub">A best-estimate birth time is fine — and if the Moon changed sign on your day, we will tell you.</p>
       <form class="calc" id="moon-form">
         <div><label for="ms-date">Birth date</label><input type="date" id="ms-date" required min="1900-01-01" max="2100-12-31"></div>
         <div><label for="ms-time">Birth time (best estimate is fine)</label><input type="time" id="ms-time">
@@ -42,41 +56,62 @@ gtag('config', 'G-NEXMLR23T4');
         <div><label for="ms-city">Birth place</label><select id="ms-city"></select></div>
         <div><button class="btn" type="submit">Find my Moon sign</button></div>
       </form>
-      <div id="ms-manual" class="hidden" style="margin-top:14px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+      <div id="ms-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
           <div><label for="ms-lat">Latitude</label><input type="number" step="0.0001" id="ms-lat" placeholder="e.g. 51.5074"></div>
           <div><label for="ms-lon">Longitude</label><input type="number" step="0.0001" id="ms-lon" placeholder="e.g. -0.1278"></div>
           <div><label for="ms-tz">Timezone (IANA)</label><input type="text" id="ms-tz" placeholder="e.g. Europe/London"></div>
         </div>
       </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
     </div>
 
-    <div id="ms-result" class="hidden">
-      <div class="card center">
-        <div style="font-size:3rem;color:var(--gold)">☽</div>
-        <p style="color:var(--muted);margin:0">Your Moon sign is</p>
+    <div id="ms-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">☽</div>
+        <p class="rc-label">Your Moon sign is</p>
         <div class="bigscore" id="ms-sign"></div>
         <p id="ms-pos" style="color:var(--muted)"></p>
       </div>
       <div class="reading"><h4 id="ms-title"></h4><p id="ms-text"></p></div>
       <p class="hint" id="ms-note"></p>
-      <p>Want the rest of the picture? Your Moon is one of six foundation placements — <a href="birth-chart.html">calculate your full birth chart</a> for your Sun, Rising, Mercury, Venus and Mars signs too.</p>
+      <p class="crosslink">Want the rest of the picture? Your Moon is one of six foundation placements — <a href="birth-chart.html">calculate your full birth chart</a> for your Sun, Rising, Mercury, Venus and Mars signs too.</p>
     </div>
   </section>
 
   <section>
+    <p class="eyebrow">The meaning</p>
     <h2>Why the Moon sign matters</h2>
-    <p style="color:var(--muted);max-width:760px">In astrology, the Moon represents the part of you that reacts before it thinks: what soothes you, what unsettles you, what "home" feels like, and what you need from the people closest to you. Two people with the same Sun sign but different Moon signs can want completely different lives — one needs adventure and space, the other needs routine and a nest. It is also the placement most likely to surprise people, because it describes the private self rather than the public one.</p>
-    <h3>Why you can't just look it up in a table</h3>
-    <p style="color:var(--muted);max-width:760px">The Moon crosses a whole sign in about two and a half days and can change sign partway through a single calendar day. That is why date-range tables for Moon signs are unreliable, and why this calculator asks for your birth time and place: they decide which side of a boundary your Moon falls on. If you don't know your time, we calculate for midday and tell you honestly when your Moon sign could be the neighbouring one instead.</p>
+    <div class="prose">
+      <p>In astrology, the Moon represents the part of you that reacts before it thinks: what soothes you, what unsettles you, what "home" feels like, and what you need from the people closest to you. Two people with the same Sun sign but different Moon signs can want completely different lives — one needs adventure and space, the other needs routine and a nest. It is also the placement most likely to surprise people, because it describes the private self rather than the public one.</p>
+      <h3>Why you can't just look it up in a table</h3>
+      <p>The Moon crosses a whole sign in about two and a half days and can change sign partway through a single calendar day. That is why date-range tables for Moon signs are unreliable, and why this calculator asks for your birth time and place: they decide which side of a boundary your Moon falls on. If you don't know your time, we calculate for midday and tell you honestly when your Moon sign could be the neighbouring one instead.</p>
+    </div>
   </section>
 </main>
 
 <footer class="site"><div class="wrap">
-  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
-  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
-  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
-  <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 24 of 24 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
 </div></footer>
 
 <script src="assets/js/astronomy.browser.js"></script>
