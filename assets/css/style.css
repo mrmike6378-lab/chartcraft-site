@@ -465,6 +465,33 @@ html.reveal-on .reveal.in{opacity:1; transform:none}
   .card:hover, .sign-card:hover, .rel-card:hover{transform:none}
 }
 
+/* ---------- Photocentric enrichment (2026-12-09) ---------- */
+/* Photo-topped step cards (homepage "How it works") */
+.step:has(> .step-img){overflow:hidden}
+.step-img{
+  display:block; width:calc(100% + 48px); max-width:none;
+  margin:-24px -24px 16px; aspect-ratio:3/2; object-fit:cover;
+}
+/* Capped photographic bands (sample result, planets) */
+figure.band.cap .img-band{height:240px; object-fit:cover}
+figure.band.cap-sm .img-band{height:210px; object-fit:cover}
+/* FAQ with a side photograph */
+.faq-layout{display:grid; grid-template-columns:330px 1fr; gap:28px; align-items:start}
+.faq-layout .faq{max-width:none}
+.faq-photo{
+  width:100%; display:block; border-radius:var(--radius);
+  border:1px solid var(--line-soft); box-shadow:var(--shadow);
+  position:sticky; top:96px;
+}
+@media (max-width:860px){
+  .faq-layout{grid-template-columns:1fr}
+  .faq-photo{position:static; max-height:320px; object-fit:cover}
+}
+/* Related tools as photo cards */
+.rel-card{padding:0; overflow:hidden}
+.rel-img{width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
+.rel-body{display:block; padding:16px 20px 18px}
+
 /* Logo integration (2026-12-09) */
 .logo{display:inline-flex;align-items:center;gap:2px}
 .logo-img{width:30px;height:30px;flex:none}
