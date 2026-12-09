@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compatibility Calculator — Sun, Moon, Venus & Mars Sign Match | ChartCraft</title>
+<meta name="description" content="A quick, honest compatibility reading from two birth dates: how your Sun, Moon, Venus and Mars signs interact, with a score breakdown for each planet pair.">
+<meta property="og:title" content="Compatibility Calculator | ChartCraft">
+<meta property="og:description" content="Two birth dates, four planet pairs, one honest score. See how your signs really interact.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://PLACEHOLDER-DOMAIN/synastry.html">
+<meta property="og:image" content="https://PLACEHOLDER-DOMAIN/og-image.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h1 style="font-size:2.1rem;color:#fff">Compatibility Calculator</h1>
+    <p style="color:var(--muted);max-width:760px">Real compatibility is not "Aries + Leo = good". It lives in four different layers of two charts: how your core selves fit (Sun), how your emotional rhythms fit (Moon), how you love (Venus), and how your energy and desire interact (Mars). Enter two birth dates for a quick date-based reading of all four layers.</p>
+    <p class="hint">This is a <strong>quick date-based reading</strong>: signs are calculated for midday UTC on each birth date, without birth times or places. The Sun, Venus and Mars signs are date-stable for most birthdays; the Moon can occasionally sit in the neighbouring sign. For a full synastry with birth times, each person's <a href="birth-chart.html">birth chart</a> is the place to start.</p>
+
+    <div class="toolbox">
+      <form class="calc" id="syn-form">
+        <div><label for="s1-name">Person 1 — name (optional)</label><input type="text" id="s1-name" placeholder="e.g. Alex"></div>
+        <div><label for="s1-date">Person 1 — birth date</label><input type="date" id="s1-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="s2-name">Person 2 — name (optional)</label><input type="text" id="s2-name" placeholder="e.g. Sam"></div>
+        <div><label for="s2-date">Person 2 — birth date</label><input type="date" id="s2-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><button class="btn" type="submit">Read our compatibility</button></div>
+      </form>
+    </div>
+
+    <div id="syn-result" class="hidden">
+      <div class="card center">
+        <p style="color:var(--muted);margin:0" id="syn-pair"></p>
+        <div class="bigscore"><span id="syn-score"></span><span style="font-size:1.3rem"> / 100</span></div>
+        <div class="scorebar" style="max-width:420px;margin:10px auto"><i id="syn-bar" style="width:0%"></i></div>
+        <p id="syn-verdict" style="color:var(--muted);max-width:560px;margin:8px auto 0"></p>
+      </div>
+      <div id="syn-pairs"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to read this score</h2>
+    <p style="color:var(--muted);max-width:760px">Each planet pair is compared by the relationship between the two signs: the same sign, signs of the same element, supportive angles, the friction of a square, and the magnetic pull of opposites. The Moon and Sun pairs count most, because emotional rhythm and core identity shape daily life together; Venus shapes affection and values; Mars shapes energy, conflict style and physical spark. A high score means the defaults align — life together takes less translation. A lower score does not mean "doomed": it means the relationship's growth edge is visible right in the chart, and many long, happy pairings score in the middle because contrast is also a form of chemistry.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
+  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+  <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind, including relationship outcomes.</p>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/interp.js"></script>
+<script>
+function signsForDate(v){
+  const [y, m, d] = v.split('-').map(Number);
+  const utc = new Date(Date.UTC(y, m - 1, d, 12, 0));
+  return { sun: signOf(planetLon('Sun', utc)), moon: signOf(planetLon('Moon', utc)),
+           venus: signOf(planetLon('Venus', utc)), mars: signOf(planetLon('Mars', utc)) };
+}
+document.getElementById('syn-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v1 = document.getElementById('s1-date').value, v2 = document.getElementById('s2-date').value;
+  if (!v1 || !v2) return;
+  const n1 = document.getElementById('s1-name').value.trim() || 'Person 1';
+  const n2 = document.getElementById('s2-name').value.trim() || 'Person 2';
+  const a = signsForDate(v1), b = signsForDate(v2);
+  const planets = ['Sun','Moon','Venus','Mars'];
+  let total = 0, html = '';
+  for (const p of planets){
+    const info = PAIR_INFO[p], r = pairScore(a[p.toLowerCase()], b[p.toLowerCase()]);
+    total += r.score * info.weight;
+    html += '<div class="reading"><h4>' + info.label + ' — ' + r.score + '/100</h4>' +
+      '<p><strong style="color:#fff">' + n1 + ':</strong> ' + a[p.toLowerCase()].glyph + ' ' + a[p.toLowerCase()].name +
+      ' &nbsp;·&nbsp; <strong style="color:#fff">' + n2 + ':</strong> ' + b[p.toLowerCase()].glyph + ' ' + b[p.toLowerCase()].name +
+      ' &nbsp;·&nbsp; <em>' + r.tag + '</em></p><p>' + r.text + '</p></div>';
+  }
+  const score = Math.round(total);
+  document.getElementById('syn-pair').textContent = n1 + ' × ' + n2;
+  document.getElementById('syn-score').textContent = score;
+  document.getElementById('syn-bar').style.width = score + '%';
+  document.getElementById('syn-verdict').textContent = overallVerdict(score);
+  document.getElementById('syn-pairs').innerHTML = html;
+  const res = document.getElementById('syn-result');
+  res.classList.remove('hidden'); res.scrollIntoView({ behavior:'smooth' });
+});
+</script>
+</body>
+</html>

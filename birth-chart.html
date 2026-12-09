@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Birth Chart Calculator — Sun, Moon, Rising & Planet Signs | ChartCraft</title>
+<meta name="description" content="Calculate your free birth chart (natal chart) from your birth date, time and place: Sun, Moon, Rising (ascendant), Mercury, Venus and Mars signs with a chart wheel and written interpretations.">
+<meta property="og:title" content="Free Birth Chart Calculator | ChartCraft">
+<meta property="og:description" content="Your Sun, Moon, Rising, Mercury, Venus and Mars signs — computed for your exact birth moment, with a chart wheel and interpretations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://PLACEHOLDER-DOMAIN/birth-chart.html">
+<meta property="og:image" content="https://PLACEHOLDER-DOMAIN/og-image.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h1 style="font-size:2.1rem;color:#fff">Free Birth Chart Calculator</h1>
+    <p style="color:var(--muted);max-width:760px">Enter the date, time and place you were born. Your chart is computed from the actual positions of the Sun, Moon and planets at that moment — the same calculation professional astrologers start from.</p>
+
+    <div class="toolbox">
+      <form class="calc" id="chart-form">
+        <div><label for="bc-date">Birth date</label><input type="date" id="bc-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="bc-time">Birth time</label><input type="time" id="bc-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="bc-unknown"> I don't know my birth time</label></div>
+        <div><label for="bc-city">Birth place</label><select id="bc-city"></select></div>
+        <div><button class="btn" type="submit">Calculate my chart</button></div>
+      </form>
+      <div id="bc-manual" class="hidden" style="margin-top:14px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+          <div><label for="bc-lat">Latitude (−90 to 90)</label><input type="number" step="0.0001" id="bc-lat" placeholder="e.g. 40.7128"></div>
+          <div><label for="bc-lon">Longitude (−180 to 180)</label><input type="number" step="0.0001" id="bc-lon" placeholder="e.g. -74.0060"></div>
+          <div><label for="bc-tz">Timezone (IANA)</label><input type="text" id="bc-tz" placeholder="e.g. America/New_York"></div>
+        </div>
+        <p class="hint">Find coordinates by searching your birth town's name plus "latitude longitude". IANA timezone names look like Europe/London or Asia/Tokyo.</p>
+      </div>
+    </div>
+
+    <div id="bc-result" class="hidden">
+      <h2>Your birth chart</h2>
+      <p id="bc-summary" style="color:var(--muted)"></p>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+        <div id="bc-wheel"></div>
+        <div style="flex:1;min-width:280px">
+          <table class="results"><thead><tr><th>Placement</th><th>Sign</th><th>Position</th></tr></thead>
+          <tbody id="bc-rows"></tbody></table>
+          <p class="hint" id="bc-note"></p>
+        </div>
+      </div>
+      <div id="bc-readings"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What a birth chart actually is</h2>
+    <p style="color:var(--muted);max-width:760px">A birth chart (or natal chart) is a snapshot of the sky at the moment and place of your birth. The <strong style="color:var(--ink)">Sun sign</strong> — the one in magazine horoscopes — describes your core identity and vitality. The <strong style="color:var(--ink)">Moon sign</strong> describes your emotional nature: what you need to feel safe, and how you instinctively react. The <strong style="color:var(--ink)">Rising sign (ascendant)</strong> is the sign that was rising on the eastern horizon when you were born; it shapes the face you show the world and it can only be calculated with a birth time and place, because it changes roughly every two hours.</p>
+    <p style="color:var(--muted);max-width:760px">The personal planets complete the picture: <strong style="color:var(--ink)">Mercury</strong> is how you think and communicate, <strong style="color:var(--ink)">Venus</strong> is how you love and what you value, and <strong style="color:var(--ink)">Mars</strong> is how you act, strive and handle conflict. Together, these six placements are what astrologers call the foundation of the chart — everything else is refinement.</p>
+    <h3>Don't know your birth time?</h3>
+    <p style="color:var(--muted);max-width:760px">Tick the "I don't know my birth time" box. Your Sun, Mercury, Venus and Mars signs will still be correct in the great majority of cases, and your Moon sign is calculated for midday, which is right for most birthdays — but the Moon can change sign during a day, and the Rising sign cannot be calculated at all without a time. Your results will say clearly which parts are certain and which are best estimates. If you later find your time (it is often printed on birth records), run the chart again and watch the Rising sign appear.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
+  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+  <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/interp.js"></script>
+<script>
+fillCitySelect(document.getElementById('bc-city'), document.getElementById('bc-manual'));
+document.getElementById('bc-unknown').addEventListener('change', e => {
+  document.getElementById('bc-time').disabled = e.target.checked;
+});
+document.getElementById('chart-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = parseDateInput('bc-date'); if (!d) return;
+  const unknown = document.getElementById('bc-unknown').checked;
+  const t = unknown ? { h:12, mi:0 } : (parseTimeInput('bc-time') || { h:12, mi:0 });
+  const place = readPlace('bc');
+  if (isNaN(place.lat) || isNaN(place.lon)) { alert('Please enter valid coordinates for your birth place.'); return; }
+  let utc;
+  try { utc = zonedTimeToUTC(d.y, d.m, d.d, t.h, t.mi, place.tz); }
+  catch (err) { alert('That timezone name was not recognised. Please use an IANA name such as Europe/London.'); return; }
+  const chart = computeChart(utc, place.lat, place.lon);
+  const names = { sun:'Sun', moon:'Moon', mercury:'Mercury', venus:'Venus', mars:'Mars', ascendant:'Rising (Ascendant)' };
+  document.getElementById('bc-summary').textContent =
+    'Born ' + d.y + '-' + String(d.m).padStart(2,'0') + '-' + String(d.d).padStart(2,'0') +
+    (unknown ? ' (time unknown — midday used)' : ' at ' + String(t.h).padStart(2,'0') + ':' + String(t.mi).padStart(2,'0')) +
+    ' in ' + place.name + '. Your Big Three: ' + chart.sun.name + ' Sun, ' + chart.moon.name + ' Moon' +
+    (unknown ? '.' : ', ' + chart.ascendant.name + ' Rising.');
+  document.getElementById('bc-wheel').innerHTML = wheelSVG(chart, 320);
+  const rows = document.getElementById('bc-rows'); rows.innerHTML = '';
+  for (const k of ['sun','moon','mercury','venus','mars','ascendant']){
+    if (unknown && k === 'ascendant') continue;
+    const p = chart[k];
+    rows.innerHTML += '<tr><td>' + names[k] + '</td><td>' + p.glyph + ' ' + p.name + '</td><td>' + fmtDeg(p.deg) + '</td></tr>';
+  }
+  document.getElementById('bc-note').textContent = unknown
+    ? 'Birth time unknown: Rising sign is not shown (it needs an exact time), and the Moon sign is calculated for midday — it is correct for most of the day, but the Moon can change signs on some dates.'
+    : 'Calculated for ' + utc.toUTCString() + ' (UTC) using a precision astronomy engine.';
+  const rd = document.getElementById('bc-readings'); rd.innerHTML = '';
+  rd.innerHTML += '<div class="reading"><h4>☉ Sun in ' + chart.sun.name + ' — your core self</h4><p>' + SUN_TEXT[chart.sun.index] + '</p></div>';
+  rd.innerHTML += '<div class="reading"><h4>☽ Moon in ' + chart.moon.name + ' — your emotional nature</h4><p>' + MOON_TEXT[chart.moon.index] + '</p></div>';
+  if (!unknown) rd.innerHTML += '<div class="reading"><h4>↑ Rising in ' + chart.ascendant.name + ' — the face you show the world</h4><p>' + RISING_TEXT[chart.ascendant.index] + '</p></div>';
+  rd.innerHTML += '<div class="reading"><h4>The personal planets</h4>' +
+    '<p><strong style="color:#fff">Mercury in ' + chart.mercury.name + ':</strong> your mind ' + PLANET_SIGN_LINE.Mercury[chart.mercury.index] + '</p>' +
+    '<p><strong style="color:#fff">Venus in ' + chart.venus.name + ':</strong> in love, you ' + PLANET_SIGN_LINE.Venus[chart.venus.index] + '</p>' +
+    '<p><strong style="color:#fff">Mars in ' + chart.mars.name + ':</strong> when you want something, you ' + PLANET_SIGN_LINE.Mars[chart.mars.index] + '</p></div>';
+  const res = document.getElementById('bc-result');
+  res.classList.remove('hidden'); res.scrollIntoView({ behavior:'smooth' });
+});
+</script>
+</body>
+</html>

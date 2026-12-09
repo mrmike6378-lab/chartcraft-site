@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Sign Calculator — What Is My Moon Sign? | ChartCraft</title>
+<meta name="description" content="Find your Moon sign from your birth date, time and place. Your Moon sign is your emotional blueprint — it changes every 2½ days, so it has to be calculated, not guessed.">
+<meta property="og:title" content="Moon Sign Calculator | ChartCraft">
+<meta property="og:description" content="What is my Moon sign? Calculate it from your exact birth moment and read what it means for your emotional nature.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://PLACEHOLDER-DOMAIN/moon-sign.html">
+<meta property="og:image" content="https://PLACEHOLDER-DOMAIN/og-image.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h1 style="font-size:2.1rem;color:#fff">Moon Sign Calculator</h1>
+    <p style="color:var(--muted);max-width:760px">Your Sun sign is who you are becoming. Your <strong style="color:var(--ink)">Moon sign</strong> is who you already are at 3 a.m. — your emotional instincts, your comfort needs, your private self. The Moon moves fast, changing sign about every two and a half days, so your birthday alone is not enough: it has to be calculated from your birth moment.</p>
+
+    <div class="toolbox">
+      <form class="calc" id="moon-form">
+        <div><label for="ms-date">Birth date</label><input type="date" id="ms-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="ms-time">Birth time (best estimate is fine)</label><input type="time" id="ms-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="ms-unknown"> I don't know my birth time</label></div>
+        <div><label for="ms-city">Birth place</label><select id="ms-city"></select></div>
+        <div><button class="btn" type="submit">Find my Moon sign</button></div>
+      </form>
+      <div id="ms-manual" class="hidden" style="margin-top:14px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+          <div><label for="ms-lat">Latitude</label><input type="number" step="0.0001" id="ms-lat" placeholder="e.g. 51.5074"></div>
+          <div><label for="ms-lon">Longitude</label><input type="number" step="0.0001" id="ms-lon" placeholder="e.g. -0.1278"></div>
+          <div><label for="ms-tz">Timezone (IANA)</label><input type="text" id="ms-tz" placeholder="e.g. Europe/London"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ms-result" class="hidden">
+      <div class="card center">
+        <div style="font-size:3rem;color:var(--gold)">☽</div>
+        <p style="color:var(--muted);margin:0">Your Moon sign is</p>
+        <div class="bigscore" id="ms-sign"></div>
+        <p id="ms-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4 id="ms-title"></h4><p id="ms-text"></p></div>
+      <p class="hint" id="ms-note"></p>
+      <p>Want the rest of the picture? Your Moon is one of six foundation placements — <a href="birth-chart.html">calculate your full birth chart</a> for your Sun, Rising, Mercury, Venus and Mars signs too.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why the Moon sign matters</h2>
+    <p style="color:var(--muted);max-width:760px">In astrology, the Moon represents the part of you that reacts before it thinks: what soothes you, what unsettles you, what "home" feels like, and what you need from the people closest to you. Two people with the same Sun sign but different Moon signs can want completely different lives — one needs adventure and space, the other needs routine and a nest. It is also the placement most likely to surprise people, because it describes the private self rather than the public one.</p>
+    <h3>Why you can't just look it up in a table</h3>
+    <p style="color:var(--muted);max-width:760px">The Moon crosses a whole sign in about two and a half days and can change sign partway through a single calendar day. That is why date-range tables for Moon signs are unreliable, and why this calculator asks for your birth time and place: they decide which side of a boundary your Moon falls on. If you don't know your time, we calculate for midday and tell you honestly when your Moon sign could be the neighbouring one instead.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
+  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+  <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/interp.js"></script>
+<script>
+fillCitySelect(document.getElementById('ms-city'), document.getElementById('ms-manual'));
+document.getElementById('ms-unknown').addEventListener('change', e => {
+  document.getElementById('ms-time').disabled = e.target.checked;
+});
+document.getElementById('moon-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = parseDateInput('ms-date'); if (!d) return;
+  const unknown = document.getElementById('ms-unknown').checked;
+  const t = unknown ? { h:12, mi:0 } : (parseTimeInput('ms-time') || { h:12, mi:0 });
+  const place = readPlace('ms');
+  if (isNaN(place.lat) || isNaN(place.lon)) { alert('Please enter valid coordinates for your birth place.'); return; }
+  let utc;
+  try { utc = zonedTimeToUTC(d.y, d.m, d.d, t.h, t.mi, place.tz); }
+  catch (err) { alert('That timezone name was not recognised. Please use an IANA name such as Europe/London.'); return; }
+  const moon = signOf(planetLon('Moon', utc));
+  document.getElementById('ms-sign').textContent = moon.glyph + ' ' + moon.name;
+  document.getElementById('ms-pos').textContent = 'The Moon was at ' + fmtDeg(moon.deg) + ' of ' + moon.name + ' (' + moon.element + ' sign) at your birth moment.';
+  document.getElementById('ms-title').textContent = 'Moon in ' + moon.name + ' — your emotional blueprint';
+  document.getElementById('ms-text').textContent = MOON_TEXT[moon.index];
+  let note = '';
+  if (unknown) {
+    const early = signOf(planetLon('Moon', zonedTimeToUTC(d.y, d.m, d.d, 0, 30, place.tz)));
+    const late  = signOf(planetLon('Moon', zonedTimeToUTC(d.y, d.m, d.d, 23, 30, place.tz)));
+    note = (early.index !== late.index)
+      ? 'Note: the Moon changed signs on your birth date, so without a birth time your Moon sign could be ' + early.name + ' or ' + late.name + '. If you can find your birth time, re-run this calculator for a certain answer.'
+      : 'Your Moon stayed in ' + moon.name + ' for your whole birth date, so this result is certain even without a birth time.';
+  }
+  document.getElementById('ms-note').textContent = note;
+  const res = document.getElementById('ms-result');
+  res.classList.remove('hidden'); res.scrollIntoView({ behavior:'smooth' });
+});
+</script>
+</body>
+</html>

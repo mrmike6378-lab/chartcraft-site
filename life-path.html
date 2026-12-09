@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Path Number Calculator — Including Master Numbers 11, 22, 33 | ChartCraft</title>
+<meta name="description" content="Calculate your Life Path number from your birth date, with correct master number handling (11, 22, 33) and a full written interpretation of what your number means.">
+<meta property="og:title" content="Life Path Number Calculator | ChartCraft">
+<meta property="og:description" content="Your Life Path number from your birth date — with master numbers 11, 22 and 33 handled properly, and a full interpretation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://PLACEHOLDER-DOMAIN/life-path.html">
+<meta property="og:image" content="https://PLACEHOLDER-DOMAIN/og-image.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><span class="star">✦</span> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a><a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h1 style="font-size:2.1rem;color:#fff">Life Path Number Calculator</h1>
+    <p style="color:var(--muted);max-width:760px">In numerology, your Life Path number is the single most important number in your chart. It is derived from your full birth date and is said to describe your natural talents, your recurring lessons and the direction your life keeps pulling you toward. Enter your birth date — the calculation, including the master numbers 11, 22 and 33, is done properly below.</p>
+
+    <div class="toolbox">
+      <form class="calc" id="lp-form">
+        <div><label for="lp-date">Birth date</label><input type="date" id="lp-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><button class="btn" type="submit">Calculate my Life Path number</button></div>
+      </form>
+    </div>
+
+    <div id="lp-result" class="hidden">
+      <div class="card center">
+        <p style="color:var(--muted);margin:0">Your Life Path number is</p>
+        <div class="bigscore" id="lp-num"></div>
+        <p id="lp-title" style="color:#fff;font-size:1.2rem;margin:.2em 0"></p>
+      </div>
+      <div class="reading"><p id="lp-text"></p></div>
+      <p class="hint" id="lp-steps"></p>
+      <p>Your Life Path is only half the story of your birth date — the sky has a say too. <a href="birth-chart.html">Calculate your birth chart</a> to see your Sun, Moon and Rising signs.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How the Life Path number is calculated</h2>
+    <p style="color:var(--muted);max-width:760px">The standard method reduces each part of your birth date separately — month, day and year — down to a single digit, then adds the three results and reduces again. The exception is the heart of the system: if a reduction lands on <strong style="color:var(--ink)">11, 22 or 33</strong>, it is kept as a <em>master number</em> instead of being reduced further, because master numbers are considered to carry an intensified version of their root number's energy. Many quick calculators online skip this step or apply it inconsistently, which is why the same birthday can produce different answers on different sites. The method used here — reduce month, day and year separately, keep master numbers at every stage, then combine — is the method used by most modern numerology texts.</p>
+    <h3>What the numbers mean, in one line each</h3>
+    <p style="color:var(--muted);max-width:760px"><strong style="color:var(--ink)">1</strong> independence · <strong style="color:var(--ink)">2</strong> diplomacy · <strong style="color:var(--ink)">3</strong> expression · <strong style="color:var(--ink)">4</strong> building · <strong style="color:var(--ink)">5</strong> freedom · <strong style="color:var(--ink)">6</strong> care · <strong style="color:var(--ink)">7</strong> depth · <strong style="color:var(--ink)">8</strong> mastery · <strong style="color:var(--ink)">9</strong> compassion · <strong style="color:var(--ink)">11</strong> illumination · <strong style="color:var(--ink)">22</strong> the master builder · <strong style="color:var(--ink)">33</strong> the master teacher. Run the calculator above to read the full interpretation for yours.</p>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <nav><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+  <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a><a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a></nav>
+  <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+  <p class="disclaimer">For entertainment and self-reflection only. Numerology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+</div></footer>
+
+<script>
+function digitSum(n){ let s = 0; while (n > 0){ s += n % 10; n = Math.floor(n / 10); } return s; }
+function reduceNum(n){
+  // keep master numbers at every stage
+  while (n > 9 && n !== 11 && n !== 22 && n !== 33) n = digitSum(n);
+  return n;
+}
+document.getElementById('lp-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = document.getElementById('lp-date').value; if (!v) return;
+  const [y, m, d] = v.split('-').map(Number);
+  const rm = reduceNum(m), rd = reduceNum(d), ry = reduceNum(y);
+  const total = reduceNum(rm + rd + ry);
+  const info = LIFE_PATHS[total];
+  document.getElementById('lp-num').textContent = total;
+  document.getElementById('lp-title').textContent = info.title;
+  document.getElementById('lp-text').textContent = info.text;
+  document.getElementById('lp-steps').textContent =
+    'How yours was worked out: month ' + m + ' → ' + rm + ', day ' + d + ' → ' + rd + ', year ' + y + ' → ' + ry +
+    '; ' + rm + ' + ' + rd + ' + ' + ry + ' = ' + (rm + rd + ry) + ' → ' + total +
+    ((total === 11 || total === 22 || total === 33) ? ' (kept as a master number rather than reduced further).' : '.');
+  const res = document.getElementById('lp-result');
+  res.classList.remove('hidden'); res.scrollIntoView({ behavior:'smooth' });
+});
+</script>
+<script src="assets/js/interp.js"></script>
+</body>
+</html>
