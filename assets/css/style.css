@@ -1,6 +1,6 @@
 /* ChartCraft — design system v2 (2026-12-09 redesign).
    Refined celestial: deep ink-plum, hairline gold, serif display + sans body.
-   Zero external assets: system font stacks only. */
+   Zero external assets: fonts vendored locally in assets/fonts/ (v3). */
 :root{
   --bg:#0b0614; --bg2:#130a26; --panel:#160d2c; --panel2:#1d1238;
   --ink:#f6f1ff; --body:#d8d1f0; --muted:#a79bd2;
@@ -10,9 +10,14 @@
   --radius:18px; --radius-s:12px;
   --shadow:0 18px 50px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
   --font-display:"Playfair Display","Didot","Bodoni MT",Georgia,"Times New Roman",serif;
-  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color-scheme:dark;
 }
+/* Vendored variable webfonts (SIL OFL — see assets/fonts/OFL-*.txt). Latin + latin-ext only; no external requests. */
+@font-face{font-family:'Playfair Display';src:url('../fonts/playfair-display-var-latin-ext.woff2') format('woff2');font-weight:600 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Playfair Display';src:url('../fonts/playfair-display-var-latin.woff2') format('woff2');font-weight:600 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Inter';src:url('../fonts/inter-var-latin-ext.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Inter';src:url('../fonts/inter-var-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -78,15 +83,15 @@ section{padding:34px 0}
 /* ---------- Hero (home) ---------- */
 .hero{
   position:relative; margin:0 calc(50% - 50vw); padding:84px 0 76px;
-  background:#0a0518 url("../img/hero-nebula.jpg") center right / cover no-repeat;
+  background:#0a0518;
   border-bottom:1px solid var(--line-soft); overflow:hidden;
 }
 .hero::before{
-  content:""; position:absolute; inset:0;
+  content:""; position:absolute; inset:0; z-index:1;
   background:linear-gradient(90deg, rgba(9,5,20,.93) 0%, rgba(9,5,20,.82) 42%, rgba(9,5,20,.25) 75%, rgba(9,5,20,.05) 100%),
              linear-gradient(0deg, var(--bg) 0%, transparent 26%);
 }
-.hero .wrap{position:relative}
+.hero .wrap{position:relative; z-index:3}
 .hero h1{font-size:3.1rem; max-width:13em}
 .hero h1 em{color:var(--gold); font-style:italic}
 .hero .lede{max-width:34em; color:#e6defa}
@@ -306,3 +311,161 @@ footer.site{
   .nav nav{margin-left:0; gap:15px}
   .nav-pill{display:none}
 }
+
+/* ================= v3 — motion, widgets, depth (2026-12-09) ================= */
+[hidden]{display:none !important}
+
+/* Hero media layers: photo (parallax) < gradient < starfield canvas < content */
+.hero-bg{
+  position:absolute; left:0; top:-14%; width:100%; height:128%;
+  object-fit:cover; object-position:center; z-index:0; will-change:transform;
+}
+#starfield{position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none}
+
+/* Tonight's Moon chip (header) */
+.moon-chip{
+  display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+  font-size:.8rem; font-weight:500; color:var(--body);
+  border:1px solid var(--line-soft); border-radius:999px; padding:4px 12px 4px 5px;
+  background:rgba(255,255,255,.03); animation:bob 5.5s ease-in-out infinite;
+}
+.moon-chip canvas{display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* Button sheen sweep */
+.btn{position:relative; overflow:hidden}
+.btn::after{
+  content:""; position:absolute; top:0; left:-90%; width:45%; height:100%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent);
+  transform:skewX(-20deg); transition:left .65s ease; pointer-events:none;
+}
+.btn:hover::after{left:140%}
+.btn.ghost::after{background:linear-gradient(100deg, transparent, rgba(230,200,122,.25), transparent)}
+
+/* Card hover glow */
+.card:hover{box-shadow:var(--shadow), 0 0 0 1px rgba(230,200,122,.14), 0 12px 38px rgba(201,162,79,.16)}
+
+/* Reveal on scroll (JS adds .reveal-on only when IO exists and motion is OK) */
+html.reveal-on .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease var(--d,0ms), transform .8s ease var(--d,0ms)}
+html.reveal-on .reveal.in{opacity:1; transform:none}
+
+/* ---------- Sun-sign widget ---------- */
+.sun-widget{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:30px; align-items:stretch;
+  background:linear-gradient(160deg, var(--panel2), var(--panel));
+  border:1px solid var(--gold-dim); border-radius:var(--radius);
+  padding:30px; box-shadow:var(--shadow), 0 0 44px rgba(201,162,79,.1);
+}
+@media (max-width:820px){ .sun-widget{grid-template-columns:1fr} }
+.sun-widget h2{margin-top:0}
+.sw-form{display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin-top:16px}
+.sw-form .sw-field{flex:1; min-width:180px}
+.sw-result{
+  border:1px solid var(--line); border-radius:var(--radius-s);
+  background:rgba(11,6,20,.45); padding:22px; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px;
+}
+.sw-result .sw-glyph{font-size:3rem; color:var(--gold); line-height:1.1}
+.sw-result .sw-name{font-family:var(--font-display); font-size:2rem; color:var(--ink); font-weight:700}
+.sw-result .sw-dates{color:var(--gold); font-size:.95rem; letter-spacing:.04em}
+.sw-result .sw-el{
+  font-size:.75rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--gold); border:1px solid var(--line); border-radius:999px; padding:4px 12px; margin:8px 0 6px;
+}
+.sw-result .sw-trait{color:var(--body); margin:4px 0 12px; max-width:32ch}
+.sw-result .sw-ph{color:var(--muted); max-width:30ch}
+@keyframes pop{from{transform:scale(.93); opacity:0}to{transform:scale(1); opacity:1}}
+.pop{animation:pop .45s ease}
+
+/* ---------- Stats band ---------- */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px}
+.stat{
+  text-align:center; border:1px solid var(--line-soft); border-radius:var(--radius-s);
+  background:rgba(255,255,255,.025); padding:20px 12px 16px;
+}
+.stat .num{
+  font-family:var(--font-display); font-size:2.15rem; font-weight:700; color:var(--gold);
+  font-variant-numeric:tabular-nums; line-height:1.1; display:block;
+}
+.stat .lbl{font-size:.88rem; color:var(--muted)}
+
+/* ---------- Sample result ---------- */
+.sample-cap{color:var(--muted); font-size:.94rem; margin-top:12px}
+.sample-cap strong{color:var(--ink)}
+
+/* ---------- Signs grid ---------- */
+.signs-band{margin:0 0 22px}
+.signs-band img{height:190px; object-fit:cover}
+.signs-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:13px}
+.sign-card{
+  display:block; text-decoration:none; text-align:center;
+  border:1px solid var(--line-soft); border-radius:var(--radius-s);
+  background:rgba(255,255,255,.025); padding:18px 10px 15px;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.sign-card:hover{transform:translateY(-3px); border-color:var(--line); box-shadow:var(--shadow)}
+.sign-card .sg-glyph{font-size:1.85rem; color:var(--gold); line-height:1.15; display:block}
+.sign-card .sg-name{font-family:var(--font-display); font-size:1.14rem; color:var(--ink); font-weight:600; display:block}
+.sign-card .sg-dates{font-size:.8rem; color:var(--muted); display:block; margin-top:1px}
+.sign-card .sg-meta{font-size:.76rem; font-weight:600; letter-spacing:.05em; color:var(--gold); display:block; margin-top:7px; text-transform:uppercase}
+.sign-card .sg-keys{font-size:.8rem; color:var(--body); display:block; margin-top:3px}
+
+/* ---------- Planets strip ---------- */
+.planets{display:flex; gap:12px; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:thin}
+.planet{
+  flex:0 0 148px; text-align:center; border:1px solid var(--line-soft);
+  border-radius:var(--radius-s); background:rgba(255,255,255,.025); padding:16px 10px 13px;
+}
+.planet .pl-g{font-size:1.65rem; color:var(--gold); line-height:1.15; display:block}
+.planet .pl-n{font-family:var(--font-display); color:var(--ink); font-weight:600; display:block; margin-top:2px}
+.planet .pl-m{font-size:.8rem; color:var(--muted); display:block; margin-top:3px; line-height:1.45}
+
+/* ---------- FAQ accordions ---------- */
+.faq{max-width:840px}
+.faq-item{
+  border:1px solid var(--line-soft); border-radius:var(--radius-s);
+  background:rgba(255,255,255,.02); margin-bottom:12px; overflow:hidden;
+}
+.faq-h{margin:0}
+.faq-q{
+  width:100%; display:flex; justify-content:space-between; align-items:center; gap:14px;
+  background:none; border:0; cursor:pointer; text-align:left;
+  color:var(--ink); font-family:var(--font-body); font-size:1.02rem; font-weight:600;
+  padding:17px 20px;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-ic{color:var(--gold); font-size:1.4rem; line-height:1; flex:0 0 auto; transition:transform .35s ease}
+.faq-item.open .faq-ic{transform:rotate(45deg)}
+.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden; min-height:0}
+.faq-a p{margin:0; padding:0 20px 18px; color:var(--muted)}
+.faq-a strong{color:var(--ink)}
+.faq-a a{color:var(--gold)}
+
+/* ---------- Related tools ---------- */
+.related{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px}
+.rel-card{
+  display:block; text-decoration:none; border:1px solid var(--line-soft);
+  border-radius:var(--radius-s); background:rgba(255,255,255,.025); padding:18px 20px;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.rel-card:hover{transform:translateY(-3px); border-color:var(--line); box-shadow:var(--shadow)}
+.rel-card h3{margin:0 0 4px; font-size:1.12rem}
+.rel-card p{margin:0; color:var(--muted); font-size:.92rem}
+.rel-card .rel-go{color:var(--gold); font-size:.9rem; font-weight:600; display:block; margin-top:9px}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  html.reveal-on .reveal{opacity:1; transform:none; transition:none}
+  .moon-chip{animation:none}
+  .pop{animation:none}
+  .btn::after{display:none}
+  .card:hover, .sign-card:hover, .rel-card:hover{transform:none}
+}
+
+/* Logo integration (2026-12-09) */
+.logo{display:inline-flex;align-items:center;gap:2px}
+.logo-img{width:30px;height:30px;flex:none}
+.foot-brand .logo-img{width:26px;height:26px}
