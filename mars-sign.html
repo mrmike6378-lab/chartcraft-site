@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Mars Sign Calculator — What Is My Mars Sign? | ChartCraft</title>
+<meta name="description" content="Find your Mars sign from your birth date, time and place. Your Mars sign shows your drive, your temper, and how you go after what you want.">
+<meta property="og:title" content="Mars Sign Calculator | ChartCraft">
+<meta property="og:description" content="What is my Mars sign? Calculate it from your birth moment and read what it says about your drive and desire.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/mars-sign.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Mars Sign Calculator</h1>
+    <p class="lede">Your <strong>Mars sign</strong> is your engine: how you pursue what you want, how you handle conflict, where your energy ignites and how your temper works. Paired with Venus — what you are drawn to — Mars is how you go after it. Together they are the attraction pair at the heart of every compatibility reading.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>Mars spends about six to seven weeks in each sign — long enough that your birth date usually settles it.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth moment</h2>
+      <p class="tool-sub">Mars moves slowly, so your birth date usually settles it — a time makes it certain.</p>
+      <form class="calc" id="pl-form">
+        <div><label for="pl-date">Birth date</label><input type="date" id="pl-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="pl-time">Birth time (best estimate is fine)</label><input type="time" id="pl-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="pl-unknown"> I don't know my birth time</label></div>
+        <div><label for="pl-city">Birth place</label><select id="pl-city"></select></div>
+        <div><button class="btn" type="submit">Find my Mars sign</button></div>
+      </form>
+      <div id="pl-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
+          <div><label for="pl-lat">Latitude</label><input type="number" step="0.0001" id="pl-lat" placeholder="e.g. 51.5074"></div>
+          <div><label for="pl-lon">Longitude</label><input type="number" step="0.0001" id="pl-lon" placeholder="e.g. -0.1278"></div>
+          <div><label for="pl-tz">Timezone (IANA)</label><input type="text" id="pl-tz" placeholder="e.g. Europe/London"></div>
+        </div>
+      </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="pl-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">♂</div>
+        <p class="rc-label">Your Mars sign is</p>
+        <div class="bigscore" id="pl-sign"></div>
+        <p id="pl-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4 id="pl-title"></h4><p id="pl-text"></p></div>
+      <p class="hint" id="pl-note"></p>
+      <p class="crosslink">Want the rest of the picture? This is one of six foundation placements — <a href="birth-chart.html">calculate your full birth chart</a> for your Sun, Moon, Rising, Mercury, Venus and Mars signs together.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/band-zodiac-sky.jpg" alt="A mountain ridge beneath the Milky Way with golden constellation lines drawn across the sky" loading="lazy">
+    <figcaption>The drive to climb, charge, build or protect — Mars describes which kind is yours.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>Why the Mars sign matters</h2>
+    <div class="prose">
+      <p>In astrology, Mars rules drive, desire, assertion and anger. Its sign describes your operating style under pressure: Mars in Aries charges, Mars in Taurus endures, Mars in Libra negotiates, Mars in Scorpio strategises in silence. It also describes what motivates you at work and in sport, and — with Venus — the chemistry pattern you bring to relationships.</p>
+      <h3>Why it has to be calculated</h3>
+      <p>Mars spends roughly six to seven weeks in each sign, but every two years it turns retrograde and can spend up to seven months crossing back and forth over one boundary — which is exactly where date-range tables go wrong. Calculating Mars's real position for your birth moment avoids the guesswork, and if Mars changed sign on your birth date, this calculator will tell you honestly.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="venus-sign.html"><img class="rel-img" src="assets/img/card-compatibility.jpg" alt="A couple silhouetted beneath the Milky Way" loading="lazy"><span class="rel-body"><h3>Venus Sign Calculator</h3><p>What you are drawn to, how you love, and what makes you feel cherished.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="mercury-sign.html"><img class="rel-img" src="assets/img/step-enter.jpg" alt="Hands writing birth details with a brass pen by candlelight" loading="lazy"><span class="rel-body"><h3>Mercury Sign Calculator</h3><p>How you think, learn and communicate — your mental wiring in one sign.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Can I work out my Mars sign from my birthday alone?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Almost always — Mars moves slowly, so it rarely changes sign within a single day. When you tick “I don't know my birth time”, this calculator checks both ends of your birth date and <strong>tells you plainly</strong> if both answers are possible.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What do Venus and Mars signs together mean?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Venus shows what you are drawn to; Mars shows how you pursue it. In compatibility, astrologers compare one person's Venus with the other's Mars (and vice versa) — the classic attraction pair. Our <a href="synastry.html">compatibility reading</a> compares Venus and Mars signs alongside Sun and Moon.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my birth data kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. The calculation runs <strong>in your browser</strong>: your date, time and place are never uploaded, stored, or written to cookies. There is no account and nothing to sign up for.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 36 of 36 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/interp.js"></script>
+<script>window.PLACEMENT = { body: 'Mars', label: 'Mars sign', glyph: '♂' };</script>
+<script src="assets/js/placement.js"></script>
+</body>
+</html>
