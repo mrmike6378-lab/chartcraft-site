@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Sun Sign Calculator — What Is My Zodiac Sign? | ChartCraft</title>
+<meta name="description" content="What is my zodiac sign? Find your Sun sign — your star sign — from your birth date, with the exact degree, your element and a core-self reading. Cusp days handled honestly.">
+<meta property="og:title" content="Sun Sign Calculator — What Is My Zodiac Sign? | ChartCraft">
+<meta property="og:description" content="Find your Sun sign from your birth date: exact degree, element and what it says about your core self. Free, no sign-up, calculated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/sun-sign.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Sun Sign Calculator — What Is My Zodiac Sign?</h1>
+    <p class="lede">Your <strong>Sun sign</strong> — the zodiac sign, or star sign, from the horoscope columns — is set by where the Sun actually was on your birthday. Most birthdays settle it from the date alone. If you were born on a <strong>cusp day</strong>, when the Sun changed signs, this calculator says so plainly instead of guessing from a printed date table.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/signs-atlas.jpg" alt="An antique celestial atlas page: a golden zodiac chart engraved on deep indigo-purple paper">
+    <figcaption>Twelve signs, one Sun: your zodiac sign is simply which twelfth of the sky the Sun occupied when you were born.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">Date only is enough for most people. Add a birth time and place if you were born on the first or last day of a sign — that is where exactness matters.</p>
+      <form class="calc" id="pl-form">
+        <div><label for="pl-date">Birth date</label><input type="date" id="pl-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="pl-time">Birth time (optional — cusp days only)</label><input type="time" id="pl-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="pl-unknown"> I don't know my birth time</label></div>
+        <div><label for="pl-city">Birth place</label><select id="pl-city"></select></div>
+        <div><button class="btn" type="submit">Find my Sun sign</button></div>
+      </form>
+      <div id="pl-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
+          <div><label for="pl-lat">Latitude</label><input type="number" step="0.0001" id="pl-lat" placeholder="e.g. 51.5074"></div>
+          <div><label for="pl-lon">Longitude</label><input type="number" step="0.0001" id="pl-lon" placeholder="e.g. -0.1278"></div>
+          <div><label for="pl-tz">Timezone (IANA)</label><input type="text" id="pl-tz" placeholder="e.g. Europe/London"></div>
+        </div>
+      </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="pl-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">☉</div>
+        <p class="rc-label">Your Sun sign is</p>
+        <div class="bigscore" id="pl-sign"></div>
+        <p id="pl-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4 id="pl-title"></h4><p id="pl-text"></p></div>
+      <p class="hint" id="pl-note"></p>
+      <p class="crosslink">Your Sun sign is one of your Big Three. Add your <a href="moon-sign.html">Moon sign</a> (your emotional blueprint) and your <a href="rising-sign.html">Rising sign</a> (how the world first meets you) — or <a href="birth-chart.html">calculate your full birth chart</a> and get all six foundation placements at once.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/band-zodiac-sky.jpg" alt="A mountain ridge silhouetted under the Milky Way, with faint golden constellation lines traced across a deep purple sky" loading="lazy">
+    <figcaption>The Sun crosses into a new sign roughly every thirty days — the exact crossing moment shifts a little from year to year.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>What your Sun sign actually describes</h2>
+    <div class="prose">
+      <p>In astrology, the Sun sign is your core self: identity, vitality and the direction you are growing in. It is the sign most people mean by “my zodiac sign” or “my star sign”, and it is real as far as it goes — but it is one placement out of a whole chart, which is why two Leos can feel nothing alike once their Moon and Rising signs enter the picture.</p>
+      <h3>Why cusp birthdays need a calculation, not a table</h3>
+      <p>Printed zodiac date tables are approximations. The Sun does not change sign at midnight on a fixed calendar date: the crossing moment moves by hours from year to year, and it falls on different local dates in different timezones. Someone born on 20 March might be a late Pisces or an early Aries depending on the year, the hour and the place. This calculator computes the Sun’s real position for your birth moment and reports the exact degree — and if you give only a date and the Sun changed signs that day, it tells you both possibilities honestly rather than picking one.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>Complete your Big Three</h2><div class="related"><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="moon-sign.html"><img class="rel-img" src="assets/img/card-moon.jpg" alt="A full moon glowing over dark water at night" loading="lazy"><span class="rel-body"><h3>Moon Sign Calculator</h3><p>Your emotional blueprint — the Moon changes sign every 2½ days, so yours is probably not what you expect.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="rising-sign.html"><img class="rel-img" src="assets/img/band-birth-chart.jpg" alt="An observatory dome with a telescope glowing in the slit under a starry sky" loading="lazy"><span class="rel-body"><h3>Rising Sign Calculator</h3><p>The sign on the eastern horizon at your birth moment — how the world first meets you.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my Sun sign the same as my zodiac sign or star sign?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Yes — “Sun sign”, “zodiac sign” and “star sign” are three names for the same thing: the sign the Sun was in when you were born. It is the sign used by newspaper horoscopes. Your full chart adds your Moon, Rising and planet signs on top of it.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">I was born on a cusp. Which sign am I?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Whichever side of the exact crossing moment you were born on — there is no “half and half” in the calculation itself, even if cusp-born people often recognise traits from both signs. Enter your birth time and place above and the exact degree settles it. Without a time, this calculator <strong>tells you plainly</strong> that both signs are possible on your birth date.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Do I need my birth time to find my Sun sign?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Usually not. The Sun moves about a degree a day and stays in each sign for roughly thirty days, so your birth date alone settles it — unless your birthday is the day the Sun changed signs. The calculator checks both ends of your birth date and flags that case honestly.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my birth data kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. The calculation runs <strong>in your browser</strong>: your date, time and place are never uploaded, stored, or written to cookies. There is no account and nothing to sign up for.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 44 of 44 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/interp.js"></script>
+<script>window.PLACEMENT = { body: 'Sun', label: 'Sun sign', glyph: '☉' };</script>
+<script src="assets/js/placement.js"></script>
+</body>
+</html>
