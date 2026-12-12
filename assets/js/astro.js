@@ -171,3 +171,29 @@ function parseTimeInput(id){
   const v = document.getElementById(id).value; if (!v) return null;
   const [h, mi] = v.split(':').map(Number); return { h, mi };
 }
+
+/* True North Node longitude (AST-KW-016): the ascending node of the Moon's
+   osculating orbit at the given moment, from the Moon's geocentric position
+   and velocity (finite difference). Validated against published true-node
+   ingress dates (Aries 17 Jul 2023, Pisces 11 Jan 2025, Aquarius 27 Jul 2026)
+   in tests/accuracy.test.js. */
+function trueNodeLon(date){
+  const eps = 23.4392911 * Math.PI / 180;
+  const ecl = d => {
+    const v = Astronomy.GeoMoon(d);
+    return { x: v.x,
+             y: v.y * Math.cos(eps) + v.z * Math.sin(eps),
+             z: -v.y * Math.sin(eps) + v.z * Math.cos(eps) };
+  };
+  const t = date.getTime(), h = 3600000;
+  const r = ecl(date), r1 = ecl(new Date(t - h)), r2 = ecl(new Date(t + h));
+  const v = { x: r2.x - r1.x, y: r2.y - r1.y, z: r2.z - r1.z };
+  const n = { x: r.y * v.z - r.z * v.y, y: r.z * v.x - r.x * v.z };
+  const lon = Math.atan2(n.x, -n.y) * 180 / Math.PI;
+  /* GeoMoon is J2000 equatorial; add general precession (~50.29"/yr) to
+     express the node in the tropical zodiac of date, as published
+     true-node ingress dates assume. Without this the node reads ~0.35 deg
+     early in 2025 and ingresses land ~2 days ahead of published dates. */
+  const years = (t - Date.UTC(2000, 0, 1, 12)) / (365.25 * 86400000);
+  return ((lon + years * 50.29 / 3600) % 360 + 360) % 360;
+}

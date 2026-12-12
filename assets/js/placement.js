@@ -1,11 +1,39 @@
 /* ChartCraft placement pages (AST-CNT-001/002) — one shared calculator for the
    Sun / Rising / Venus / Mars / Mercury landing pages. Page sets window.PLACEMENT
-   = { body:'Sun'|'Venus'|'Mars'|'Mercury'|'Rising', label:'Sun sign', glyph:'☉' }
+   = { body:'Sun'|'Venus'|'Mars'|'Mercury'|'Saturn'|'Jupiter'|'Rising', label:'Sun sign', glyph:'☉' }
    before loading this file. Sun readings reuse SUN_TEXT from interp.js.
    Texts are original, entertainment-framed. */
 'use strict';
 
 const PLACEMENT_TEXT = {
+  Jupiter: [
+    "Jupiter in Aries grows through courage and first moves. Luck tends to meet you when you start things, lead, and back yourself publicly. The practice is pacing: expansion works best when you finish the last bold beginning.",
+    "Jupiter in Taurus grows through building and enjoying. Luck tends to meet you through steady work, good taste and things that last. The practice is generosity — sharing the abundance instead of only storing it.",
+    "Jupiter in Gemini grows through learning and connecting. Luck tends to meet you in conversation, study and knowing a little about everything. The practice is depth: one subject mastered beats ten skimmed.",
+    "Jupiter in Cancer grows through care and belonging. Luck tends to meet you through home, family and being the person others feel safe with. The practice is receiving support as gracefully as you give it.",
+    "Jupiter in Leo grows through visibility and play. Luck tends to meet you when you create, perform and let yourself be celebrated. The practice is sharing credit and keeping the ego in proportion to the work.",
+    "Jupiter in Virgo grows through craft and usefulness. Luck tends to meet you in the details — skills refined, systems improved, health tended. The practice is trusting the big picture before every detail is perfect.",
+    "Jupiter in Libra grows through partnership and fairness. Luck tends to meet you through allies, agreements and beautiful, balanced work. The practice is deciding without waiting for universal approval.",
+    "Jupiter in Scorpio grows through depth and transformation. Luck tends to meet you when you go all in — research, intimacy, shared resources handled wisely. The practice is letting go before life forces the issue.",
+    "Jupiter in Sagittarius is Jupiter at home: growth through travel, philosophy and big honest questions. Luck tends to meet you far from your comfort zone. The practice is follow-through on the inspiring plan.",
+    "Jupiter in Capricorn grows through ambition and structure. Luck tends to meet you at work, over time, in proportion to effort. The practice is enjoying the climb, not only the summit.",
+    "Jupiter in Aquarius grows through community and ideas ahead of their time. Luck tends to meet you through groups, networks and unconventional paths. The practice is staying connected to actual people, not only principles.",
+    "Jupiter in Pisces grows through compassion and imagination. Luck tends to meet you through art, kindness and trusting your intuition. The practice is boundaries, so generosity does not become self-erasure."
+  ],
+  Saturn: [
+    "Saturn in Aries learns discipline through action. Your work is to aim your drive, finish what you start, and earn confidence through kept promises to yourself. Impatience is the teacher; follow-through is the mastery.",
+    "Saturn in Taurus builds security slowly and for real. Your discipline is practical — money, craft, the body — and you are learning that worth is built, not proved. Rigidity is the teacher; steady values are the mastery.",
+    "Saturn in Gemini learns to focus a quick mind. Your discipline is mental: finishing the study, saying the precise thing, mastering one subject deeply. Scattered curiosity is the teacher; earned expertise is the mastery.",
+    "Saturn in Cancer learns emotional self-reliance. Your discipline is about home and belonging — building safety you can carry with you. Fear of needing others is the teacher; a secure inner home is the mastery.",
+    "Saturn in Leo learns to shine without applause. Your discipline is creative courage: making the work, taking the stage, risking being seen. Fear of judgement is the teacher; quiet self-expression is the mastery.",
+    "Saturn in Virgo masters through craft and routine. Your discipline is precision in service of something useful, and your health habits are part of the work. Perfectionism is the teacher; skilled, calm competence is the mastery.",
+    "Saturn in Libra learns commitment in partnership. Your discipline is fairness with boundaries — agreements kept, needs stated plainly. People-pleasing is the teacher; balanced, honest relating is the mastery.",
+    "Saturn in Scorpio learns trust and shared power. Your discipline is depth: facing hard truths, handling shared resources wisely, letting go of control. Secrecy is the teacher; earned intimacy is the mastery.",
+    "Saturn in Sagittarius learns to ground big beliefs. Your discipline is turning philosophy into practice — study, teaching, a life that matches your principles. Restlessness is the teacher; lived wisdom is the mastery.",
+    "Saturn in Capricorn is Saturn at home: ambition, patience and the long game come naturally, if not easily. Your discipline is building a career and a name that last. Workaholism is the teacher; sustainable authority is the mastery.",
+    "Saturn in Aquarius learns to build the future with others. Your discipline is community and systems — turning ideals into structures that serve people. Detachment is the teacher; principled belonging is the mastery.",
+    "Saturn in Pisces learns to give form to compassion. Your discipline is boundaries around your sensitivity — art, service and rest with structure. Escapism is the teacher; grounded kindness is the mastery."
+  ],
   Mercury: [
     "Mercury in Aries thinks out loud and decides at speed. Your mind goes straight to the point, enjoys a good argument, and learns best by doing. The practice is listening all the way to the end of someone else's sentence.",
     "Mercury in Taurus thinks slowly, practically and well. You trust what you can test, remember what matters, and speak in concrete terms. The practice is letting a new idea in before you have fully vetted it.",
