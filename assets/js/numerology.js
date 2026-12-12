@@ -24,7 +24,7 @@ function numReduce(n, masters){
 function numLifePath(y, m, d){
   const rm = numReduce(m, [11,22,33]), rd = numReduce(d, [11,22,33]), ry = numReduce(y, [11,22,33]);
   const total = numReduce(rm + rd + ry, [11,22,33]);
-  return { number: total, steps: 'month ' + m + ' → ' + rm + ', day ' + d + ' → ' + rd + ', year ' + y + ' → ' + ry +
+  return { number: total, raw: rm + rd + ry, steps: 'month ' + m + ' → ' + rm + ', day ' + d + ' → ' + rd + ', year ' + y + ' → ' + ry +
            '; ' + rm + ' + ' + rd + ' + ' + ry + ' = ' + (rm + rd + ry) + ' → ' + total };
 }
 function numDestiny(name, table){
@@ -38,7 +38,7 @@ function numDestiny(name, table){
     steps.push(d.join(' + ') + ' = ' + next);
     total = next;
   }
-  return { number: total, steps: steps.join('   ·   ') };
+  return { number: total, raw: letters.reduce((a, ch) => a + table[ch], 0), steps: steps.join('   ·   ') };
 }
 function numPersonalYear(m, d, year){
   const digits = (String(m) + String(d) + String(year)).split('').map(Number);
@@ -79,6 +79,27 @@ function numPersonalYear(m, d, year){
     $('num-py-text').textContent = 'Personal year ' + py.number + ' in ' + thisYear + ' — ' + NUM_THEME[py.number] +
       '. Worked: ' + py.steps + '. Next year (' + (thisYear + 1) + ') it becomes ' + pyNext.number +
       ' — ' + NUM_THEME[pyNext.number] + ' (' + pyNext.steps + ').';
+    /* Personality number: consonants only (Y consonant unless no A/E/I/O/U) */
+    const lettersAll = name.toUpperCase().split('').filter(ch => NUM_PYTH[ch]);
+    const hasVowel = lettersAll.some(ch => 'AEIOU'.indexOf(ch) !== -1);
+    const consonants = lettersAll.filter(ch => 'AEIOU'.indexOf(ch) === -1 && (hasVowel || ch !== 'Y'));
+    let persTotal = consonants.reduce((a, ch) => a + NUM_PYTH[ch], 0);
+    const persRaw = persTotal;
+    persTotal = numReduce(persTotal, [11, 22, 33]);
+    $('num-personality').textContent = 'Your personality number is ' + persTotal +
+      ' (Pythagorean, consonants only: ' + consonants.map(ch => ch + '=' + NUM_PYTH[ch]).join('  ') +
+      ' → ' + persRaw + (persRaw !== persTotal ? ' → ' + persTotal : '') +
+      ') — read as the self you show the world: ' + NUM_THEME[persTotal] + '.';
+    /* Karmic debt check: 13/14/16/19 as pre-reduction totals */
+    const KD = { 13:'13/4 — read as a lesson in focus and honest work', 14:'14/5 — read as a lesson in freedom with responsibility',
+                 16:'16/7 — read as a lesson in humility and inner rebuilding', 19:'19/1 — read as a lesson in independence with compassion' };
+    const kdHits = [];
+    if (KD[lp.raw]) kdHits.push('Life Path total ' + lp.raw + ' (' + KD[lp.raw] + ')');
+    if (KD[dp.raw]) kdHits.push('Destiny total ' + dp.raw + ' (' + KD[dp.raw] + ')');
+    if (KD[persRaw]) kdHits.push('Personality total ' + persRaw + ' (' + KD[persRaw] + ')');
+    $('num-karmic').textContent = kdHits.length
+      ? 'Karmic debt number present: ' + kdHits.join('; ') + '. In numerology tradition these totals mark a specific growth lesson carried into this life — a theme to work with, not a verdict.'
+      : 'No karmic debt numbers (13, 14, 16, 19) appear in your core-number totals.';
     const bd = numReduce(d, [11, 22]);
     $('num-birthday').textContent = 'Your birthday number is ' + bd + ' (from day ' + d +
       (bd !== d ? ', reduced' + (bd > 9 ? ' and kept as a master number' : '') : '') +
