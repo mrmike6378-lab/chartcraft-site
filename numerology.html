@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Numerology Calculator — Your Core Numbers | ChartCraft</title>
+<meta name="description" content="Free numerology calculator: your life path, destiny and personal year numbers in one chart from your name and birth date — worked steps, both name methods, no email gate.">
+<meta property="og:title" content="Numerology Calculator — Your Core Numbers | ChartCraft">
+<meta property="og:description" content="Life path, destiny and personal year numbers together, with worked steps. Free, no sign-up, no email gate — calculated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/numerology.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Numerology Calculator — Your Core Numbers</h1>
+    <p class="lede">Your <strong>core numbers</strong> in one place: <strong>Life Path</strong> from your birth date, <strong>Destiny</strong> from your full name (Pythagorean and Chaldean both shown), and your <strong>Personal Year</strong> theme for this year and next — every step worked in front of you. No email gate, no sign-up: your name and birth date are processed only in your browser.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>Three numbers, three lenses: direction, talents, and the theme of your year.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your name and birth date</h2>
+      <p class="tool-sub">Full name as given at birth, plus your birth date. Both stay in your browser — never uploaded or stored.</p>
+      <form class="calc" id="num-form">
+        <div><label for="num-name">Full name</label><input type="text" id="num-name" required autocomplete="off" placeholder="e.g. Ada Lovelace"></div>
+        <div><label for="num-date">Birth date</label><input type="date" id="num-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><button class="btn" type="submit">Calculate my core numbers</button></div>
+      </form>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="num-result" class="hidden" style="margin-top:28px">
+      <div class="trio">
+        <div class="placement"><div class="pl-glyph">✦</div><div class="pl-role">Life Path</div><div class="pl-sign" id="num-lp"></div></div>
+        <div class="placement"><div class="pl-glyph">✦</div><div class="pl-role">Destiny</div><div class="pl-sign" id="num-destiny"></div></div>
+        <div class="placement"><div class="pl-glyph">✦</div><div class="pl-role">Personal Year</div><div class="pl-sign" id="num-py"></div></div>
+      </div>
+      <div class="reading"><h4>Life Path — your direction</h4><p id="num-lp-text"></p></div>
+      <div class="reading"><h4>Destiny — your talents and expression</h4><p id="num-destiny-text"></p></div>
+      <div class="reading"><h4>Personal Year — this year's theme</h4><p id="num-py-text"></p></div>
+      <p class="hint" id="num-note"></p>
+      <p class="crosslink">Go deeper with the dedicated tools: <a href="life-path.html">Life Path Number</a>, <a href="name-numerology.html">Name Numerology</a> and <a href="personal-year.html">Personal Year</a>.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>No email gate, no locked chart — your full core-numbers result, worked step by step.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>Your three core numbers, methods stated</h2>
+    <div class="prose">
+      <p><strong>Life Path</strong> comes from your birth date, reduced component by component (month, day, year) with master numbers 11, 22 and 33 kept — read as your direction and recurring lessons. <strong>Destiny</strong> (expression) comes from your full name's letters — read as your talents and what you are here to express; this hub shows both the <strong>Pythagorean</strong> (alphabetical 1–9, the modern default) and <strong>Chaldean</strong> (sound-based, no letter worth 9) results, because the traditions genuinely differ. <strong>Personal Year</strong> comes from birth month + day + calendar year — the theme of your current year in the nine-year cycle, with next year alongside.</p>
+      <h3>Why no email gate?</h3>
+      <p>Many numerology suites show a teaser and lock the chart behind an email address. Here the whole result — numbers, themes and worked steps — is calculated in your browser and shown in full. Your name and birth date are never uploaded or stored. For entertainment and self-reflection only; themes, not predictions.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="personal-year.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Personal Year Calculator</h3><p>Your personal year theme for this year and next, worked step by step.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What are the core numbers in numerology?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>The three most used are the <strong>life path</strong> (birth date — direction and lessons), <strong>destiny/expression</strong> (full name — talents and expression) and <strong>personal year</strong> (the theme of your current year). This calculator works out all three together, with steps.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why two destiny numbers?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Because there are two classical letter systems: <strong>Pythagorean</strong> and <strong>Chaldean</strong>. They often disagree for the same name. Rather than hide the choice, we show both and label each — see the <a href="name-numerology.html">Name Numerology Calculator</a> for the full comparison.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What about master numbers 11, 22 and 33?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Totals landing on 11, 22 or 33 are kept rather than reduced (personal year keeps 11 and 22), with their roots shown in the theme line. They are read as intensified versions of 2, 4 and 6.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my name and birth date kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. Everything is calculated <strong>in your browser</strong> — never uploaded, stored, or written to cookies, and never gated behind an email address.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a><a href="saturn-sign.html">Saturn Sign</a><a href="jupiter-sign.html">Jupiter Sign</a><a href="north-node.html">North Node</a>
+      <a href="life-path.html">Life Path</a><a href="personal-year.html">Personal Year</a><a href="name-numerology.html">Name Numerology</a><a href="numerology.html">Numerology</a>
+      <a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 75 of 75 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/numerology.js"></script>
+</body>
+</html>
