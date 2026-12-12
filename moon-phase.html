@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Moon Phase Calculator — What Moon Phase Was I Born Under? | ChartCraft</title>
+<meta name="description" content="What is my personal year number? Enter your birth date to see your personal year for this year and next, with the worked reduction and the theme of each number.">
+<meta property="og:title" content="Moon Phase Calculator — What Moon Phase Was I Born Under? | ChartCraft">
+<meta property="og:description" content="Your personal year number for this year and next, worked step by step from your birth date. Free, no sign-up, calculated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/moon-phase.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Moon Phase Calculator — What Moon Phase Was I Born Under?</h1>
+    <p class="lede">The Moon you were born under has a phase as well as a sign — <strong>new, crescent, quarter, gibbous or full</strong> — and astrologers read it as your instinctive rhythm: whether you are built to begin, build, culminate or release. Enter your birth date for your phase name, illumination percentage and moon age, calculated from real lunar positions.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>The Moon cycles through its phases every 29.5 days — your birth phase is a fingerprint of that cycle.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">Your full birth date — the phase is calculated for midday on that day.</p>
+      <form class="calc" id="mp-form">
+        <div><label for="mp-date">Birth date</label><input type="date" id="mp-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><button class="btn" type="submit">Find my moon phase</button></div>
+      </form>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <p class="hint" id="mp-tonight" style="margin-top:18px"></p>
+    <div id="mp-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="pl-glyph">☽</div>
+        <div class="pl-role">You were born under a</div>
+        <div class="bigscore" id="mp-name" style="font-size:2.2rem"></div>
+        <p id="mp-detail" style="color:var(--ink);margin:.4em 0 0"></p>
+      </div>
+      <div class="reading"><p id="mp-text"></p></div>
+      <p class="hint" id="mp-note"></p>
+      <p class="crosslink">Phase is half the story — add your <a href="moon-sign.html">Moon sign</a> for the sign the Moon was travelling through.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>The cycle turns every January in this method — some numerologists turn it on your birthday; we state ours plainly.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>What your birth moon phase means</h2>
+    <div class="prose">
+      <p>The eight phases describe where the Moon stood in its 29.5-day cycle when you were born. <strong>Waxing</strong> phases (new to full) are read as building energy — beginning, striving, culminating; <strong>waning</strong> phases (full to new) as sharing, questioning and releasing. Your illumination percentage and moon age place you precisely inside the phase, not just in its name.</p>
+      <h3>How it is calculated</h3>
+      <p>From real lunar positions (the same astronomy engine behind our chart calculators): the phase angle between Sun and Moon gives the phase name and approximate moon age, and the illuminated fraction gives the percentage. Tonight's phase above uses the same calculation for right now.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="north-node.html"><img class="rel-img" src="assets/img/mid-moon.jpg" alt="A full moon glowing through thin cloud in a purple night sky" loading="lazy"><span class="rel-body"><h3>North Node Calculator</h3><p>Your growth direction: true node sign, exact degree, South Node opposite.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What moon phase was I born under?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Enter your birth date above: the calculator works out the Moon's phase angle for that day and returns your phase name (new, crescent, quarter, gibbous or full), its <strong>illumination percentage</strong> and approximate <strong>moon age</strong> in days.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What is tonight's moon phase?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Shown above the calculator, calculated live for right now — phase name, illumination and days into the cycle.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">How exact is the birth phase?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Calculated for midday UTC on your birth date. The phase name could differ only if you were born within hours of a quarter or new/full boundary; the illumination and age are accurate to within about half a day.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a><a href="moon-phase.html">Moon Phase</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a><a href="saturn-sign.html">Saturn Sign</a><a href="jupiter-sign.html">Jupiter Sign</a><a href="north-node.html">North Node</a><a href="lilith-sign.html">Lilith Sign</a>
+      <a href="life-path.html">Life Path</a><a href="personal-year.html">Personal Year</a><a href="name-numerology.html">Name Numerology</a><a href="numerology.html">Numerology</a>
+      <a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 81 of 81 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/moon-phase.js"></script>
+</body>
+</html>

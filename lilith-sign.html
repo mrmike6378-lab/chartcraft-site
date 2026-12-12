@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Lilith Sign Calculator — What Is My Lilith Sign? | ChartCraft</title>
+<meta name="description" content="What is my Saturn sign? Find the sign Saturn was in when you were born — exact degree, element, and what it says about your discipline and life lessons. Birth date is usually enough.">
+<meta property="og:title" content="Lilith Sign Calculator — What Is My Lilith Sign? | ChartCraft">
+<meta property="og:description" content="Your Saturn sign and exact degree from your birth date, with a discipline-and-mastery reading. Free, no sign-up, calculated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/lilith-sign.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Lilith Sign Calculator — What Is My Lilith Sign?</h1>
+    <p class="lede">In astrology, <strong>Black Moon Lilith</strong> is not a planet — it is the Moon's apogee, the far point of the lunar orbit, read as the untamed part of the chart: desire, instinct and the self that refuses to be domesticated. Enter your birth date to find your Lilith sign and exact degree. We use <strong>Mean Lilith</strong> (the chart-software default) and say so plainly — true Lilith can differ by several degrees.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>Black Moon Lilith moves through a sign in about nine months — a generational undercurrent with a personal degree.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">Date only is enough — Lilith moves about seven arcminutes a day. Add a birth time and place if you know them, for the most exact degree.</p>
+      <form class="calc" id="pl-form">
+        <div><label for="pl-date">Birth date</label><input type="date" id="pl-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="pl-time">Birth time (optional)</label><input type="time" id="pl-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="pl-unknown"> I don't know my birth time</label></div>
+        <div><label for="pl-city">Birth place</label><select id="pl-city"></select></div>
+        <div><button class="btn" type="submit">Find my Lilith sign</button></div>
+      </form>
+      <div id="pl-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
+          <div><label for="pl-lat">Latitude</label><input type="number" step="0.0001" id="pl-lat" placeholder="e.g. 51.5074"></div>
+          <div><label for="pl-lon">Longitude</label><input type="number" step="0.0001" id="pl-lon" placeholder="e.g. -0.1278"></div>
+          <div><label for="pl-tz">Timezone (IANA)</label><input type="text" id="pl-tz" placeholder="e.g. Europe/London"></div>
+        </div>
+      </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="pl-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">♄</div>
+        <p class="rc-label">Your Saturn sign is</p>
+        <div class="bigscore" id="pl-sign"></div>
+        <p id="pl-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4 id="pl-title"></h4><p id="pl-text"></p></div>
+      <p class="hint" id="pl-note"></p>
+      <p class="crosslink">Lilith is one thread in a whole chart — see it alongside your Sun, Moon and Rising in the <a href="birth-chart.html">Birth Chart Calculator</a>.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>Near a sign change, Saturn can cross back and forth for months — the exact degree on your birth date is what decides your sign.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>What Black Moon Lilith means in a chart</h2>
+    <div class="prose">
+      <p>Black Moon Lilith marks the Moon's apogee — the point where the Moon is farthest from Earth in its orbit. Astrologers read it as the chart's shadow-and-desire point: instinct, appetite, and the part of you that will not be tamed or shamed into smallness. Its sign colours <em>how</em> that untamed energy expresses; its house (which needs a birth time) shows <em>where</em>.</p>
+      <h3>Mean vs true Lilith — stated plainly</h3>
+      <p>There are two Liliths in common use. <strong>Mean Lilith</strong> follows the smoothed, average apogee and moves steadily; <strong>true (osculating) Lilith</strong> follows the Moon's actual, wobbling orbit and can sit several degrees away. Most chart software defaults to Mean, and that is what this calculator uses — the method is named in your result so you can compare like with like.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="saturn-return.html"><img class="rel-img" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield" loading="lazy"><span class="rel-body"><h3>Saturn Return Calculator</h3><p>When Saturn returns to your natal degree: 1st, 2nd and 3rd windows with exact dates.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What is Black Moon Lilith?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>It is a calculated point, not a body: the <strong>Moon's apogee</strong>, the far point of the lunar orbit. In astrology it is read as the untamed, instinctive part of the chart — desire and shadow. This calculator finds its sign and degree from your birth date.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Mean or true Lilith — which is this?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p><strong>Mean Lilith</strong>, the default in most chart software. True (osculating) Lilith can differ by several degrees and occasionally by sign near a boundary; the method is stated in your result so comparisons stay honest.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Do I need a birth time?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Not for the sign — Lilith moves about seven arcminutes a day, so your date settles it except on a sign-change day, which the result flags. A birth time and place refine the exact degree and would be needed for its house.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a><a href="moon-phase.html">Moon Phase</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a><a href="saturn-sign.html">Saturn Sign</a><a href="jupiter-sign.html">Jupiter Sign</a><a href="north-node.html">North Node</a><a href="lilith-sign.html">Lilith Sign</a>
+      <a href="life-path.html">Life Path</a><a href="personal-year.html">Personal Year</a><a href="name-numerology.html">Name Numerology</a><a href="numerology.html">Numerology</a>
+      <a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 81 of 81 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/interp.js"></script>
+<script>window.PLACEMENT={body:'Lilith',label:'Lilith sign',glyph:'⚸'};</script>
+<script src="assets/js/placement.js"></script>
+</body>
+</html>
