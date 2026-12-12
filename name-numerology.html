@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Name Numerology Calculator — Destiny Number Calculator | ChartCraft</title>
+<meta name="description" content="Name numerology calculator: enter your full name to find your destiny (expression) number with letter-by-letter working — Pythagorean or Chaldean method. Private: calculated in your browser.">
+<meta property="og:title" content="Name Numerology Calculator — Destiny Number Calculator | ChartCraft">
+<meta property="og:description" content="Your destiny number from your full name, letter by letter — Pythagorean and Chaldean methods. Free, no sign-up, your name never leaves your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/name-numerology.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Name Numerology Calculator — Destiny Number Calculator</h1>
+    <p class="lede">In numerology, your <strong>destiny number</strong> (also called the expression number) comes from the letters of your full name, and is read as your life direction — what you are here to build, express or become. Enter your full name to see it worked out letter by letter, by the <strong>Pythagorean</strong> or <strong>Chaldean</strong> method. Your name is processed only in your browser and is never uploaded or stored.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>Every letter carries a number; your full name sums to a single destiny number.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your full name</h2>
+      <p class="tool-sub">Traditionally the full name given at birth. It stays in your browser — never uploaded, stored, or written to cookies.</p>
+      <div class="chips" role="group" aria-label="Numerology method" style="margin:0 0 18px">
+        <button class="chip method-chip active" type="button" id="nn-method-pyth" aria-pressed="true">Pythagorean</button>
+        <button class="chip method-chip" type="button" id="nn-method-chal" aria-pressed="false">Chaldean</button>
+      </div>
+      <form class="calc" id="name-form">
+        <div><label for="name-input">Full name</label><input type="text" id="name-input" required autocomplete="off" placeholder="e.g. Ada Lovelace"></div>
+        <div><button class="btn" type="submit">Find my destiny number</button></div>
+      </form>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="name-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">✦</div>
+        <p class="rc-label">Your destiny number is</p>
+        <div class="bigscore" id="name-number"></div>
+        <p id="name-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4 id="name-title"></h4><p id="name-text"></p></div>
+      <div class="reading"><h4>Letter by letter</h4><p id="name-working" style="word-break:break-word"></p></div>
+      <p class="hint" id="name-note"></p>
+      <p class="crosslink">Pair it with your <a href="life-path.html">Life Path Number</a> from your birth date, and your <a href="personal-year.html">Personal Year</a><a href="name-numerology.html">Name Numerology</a> theme for this year.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>Two classical methods, one name — compare Pythagorean and Chaldean results with the toggle.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>Pythagorean vs Chaldean — the method, stated</h2>
+    <div class="prose">
+      <p><strong>Pythagorean</strong> numerology (the default here, and the most common in the West) assigns letters 1–9 in alphabetical order: A, J, S = 1; B, K, T = 2; and so on. <strong>Chaldean</strong> numerology, the older system, assigns values by letter sound — and no letter is worth 9, a number held sacred. The same name can give different destiny numbers under the two systems; neither is "wrong", they are different traditions, which is why this calculator shows both and states which one you are looking at.</p>
+      <h3>Master numbers and which name to use</h3>
+      <p>Totals landing on <strong>11, 22 or 33</strong> are kept as master numbers rather than reduced, with their roots (2, 4, 6) shown alongside. Traditionally the destiny number uses the full name given at birth, exactly as written; a later name change is read as an added influence rather than a replacement. Accents and non-Latin letters are ignored by the letter tables — enter the Latin spelling of your name. For entertainment and self-reflection only.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="personal-year.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Personal Year Calculator</h3><p>Your personal year theme for this year and next, worked step by step.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What is a destiny number?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Also called the <strong>expression number</strong>, it is the reduced sum of your full name's letter values, read in numerology as your life direction and natural talents. It pairs with the <a href="life-path.html">life path number</a> from your birth date.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Pythagorean or Chaldean — which should I use?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Pythagorean is the modern Western default; Chaldean is the older sound-based system and some numerologists swear by it. They often give different numbers for the same name. This calculator defaults to Pythagorean and lets you toggle — the method is always stated with your result.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Which name should I enter?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Traditionally the <strong>full name given at birth</strong>, including middle names. If you changed your name, numerologists read the new name as an added influence — try both and compare.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my name kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. Your name is processed <strong>only in your browser</strong> — never uploaded, stored, or written to cookies. There is no account and nothing to sign up for.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a><a href="saturn-sign.html">Saturn Sign</a><a href="jupiter-sign.html">Jupiter Sign</a><a href="north-node.html">North Node</a>
+      <a href="life-path.html">Life Path</a><a href="personal-year.html">Personal Year</a><a href="name-numerology.html">Name Numerology</a>
+      <a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 69 of 69 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/name-numerology.js"></script>
+</body>
+</html>
