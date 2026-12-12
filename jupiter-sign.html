@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Jupiter Sign Calculator — What Is My Jupiter Sign? | ChartCraft</title>
+<meta name="description" content="What is my Jupiter sign? Find the sign Jupiter was in when you were born — exact degree, element, and where you grow, learn and tend to get lucky. Birth date is usually enough.">
+<meta property="og:title" content="Jupiter Sign Calculator — What Is My Jupiter Sign? | ChartCraft">
+<meta property="og:description" content="Your Jupiter sign and exact degree from your birth date, with a growth-and-luck-style reading. Free, no sign-up, calculated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/jupiter-sign.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Jupiter Sign Calculator — What Is My Jupiter Sign?</h1>
+    <p class="lede">Jupiter spends about <strong>a year in each sign</strong>, so your <strong>Jupiter sign</strong> is shared with most people born in your year — in astrology it describes where you grow, what you believe in, and the style in which luck tends to find you. Not a lottery ticket: a growth style. Enter your birth date for your Jupiter sign and exact degree.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>Jupiter changes sign roughly once a year — your Jupiter sign is your year-cohort placement, with a personal exact degree.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">Date only is enough — Saturn moves a few arcminutes a day. Add a birth time and place if you know them, for the most exact natal degree.</p>
+      <form class="calc" id="pl-form">
+        <div><label for="pl-date">Birth date</label><input type="date" id="pl-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="pl-time">Birth time (optional)</label><input type="time" id="pl-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="pl-unknown"> I don't know my birth time</label></div>
+        <div><label for="pl-city">Birth place</label><select id="pl-city"></select></div>
+        <div><button class="btn" type="submit">Find my Jupiter sign</button></div>
+      </form>
+      <div id="pl-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
+          <div><label for="pl-lat">Latitude</label><input type="number" step="0.0001" id="pl-lat" placeholder="e.g. 51.5074"></div>
+          <div><label for="pl-lon">Longitude</label><input type="number" step="0.0001" id="pl-lon" placeholder="e.g. -0.1278"></div>
+          <div><label for="pl-tz">Timezone (IANA)</label><input type="text" id="pl-tz" placeholder="e.g. Europe/London"></div>
+        </div>
+      </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="pl-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">♃</div>
+        <p class="rc-label">Your Jupiter sign is</p>
+        <div class="bigscore" id="pl-sign"></div>
+        <p id="pl-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4 id="pl-title"></h4><p id="pl-text"></p></div>
+      <p class="hint" id="pl-note"></p>
+      <p class="crosslink">Jupiter is one placement in a whole chart — see it with your Sun, Moon and Rising in the <a href="birth-chart.html">Birth Chart Calculator</a>, and meet its sterner counterpart in the <a href="saturn-sign.html">Saturn Sign Calculator</a>.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>Jupiter changes sign on a specific date each year — if you were born near that date, the exact degree decides your sign.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>What your Jupiter sign says about growth</h2>
+    <div class="prose">
+      <p>In astrology, Jupiter is read as the planet of expansion: growth, learning, belief and opportunity. The sign it occupied at your birth is treated as your growth style — the arena where life tends to open doors when you engage it honestly, and where overdoing it is the classic trap. It is not a promise of wealth or luck; it is a map of where effort tends to compound for you.</p>
+      <h3>Sign-change honesty</h3>
+      <p>Jupiter changes sign on a specific date, not on 1 January — it entered Gemini on 25 May 2024, Cancer on 9 June 2025 and Leo on 30 June 2026. Year tables therefore mislead anyone born in the first half of a sign-change year. This calculator computes Jupiter's exact position for your birth date, and flags it when your result sits near a sign boundary.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="saturn-sign.html"><img class="rel-img" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield" loading="lazy"><span class="rel-body"><h3>Saturn Sign Calculator</h3><p>The sign of discipline and life lessons — exact degree, element, sign-change honesty.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Do I need my birth time to find my Jupiter sign?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Almost never. Jupiter stays in a sign for about a year and moves a few arcminutes a day, so your birth date settles it — unless you were born within a day or so of Jupiter changing signs, in which case this calculator tells you plainly and a birth time settles it.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why do Jupiter sign year tables disagree with my result?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Jupiter changes sign mid-year, on a different date each cycle. If you were born before that date in a sign-change year, your Jupiter sign is the previous one — the exact position on your birth date, which is what we compute, beats the year table.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Does my Jupiter sign mean I will be lucky or wealthy?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>No — and be wary of anyone who promises that. In astrology Jupiter describes a <strong>growth style</strong>: where learning, generosity and honest effort tend to open doors for you. This page is for entertainment and self-reflection, with no outcome promises.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my birth data kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. The calculation runs <strong>in your browser</strong>: your date, time and place are never uploaded, stored, or written to cookies. There is no account and nothing to sign up for.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a><a href="saturn-sign.html">Saturn Sign</a><a href="jupiter-sign.html">Jupiter Sign</a><a href="north-node.html">North Node</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 60 of 60 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/interp.js"></script>
+<script>window.PLACEMENT={body:'Jupiter',label:'Jupiter sign',glyph:'♃'};</script>
+<script src="assets/js/placement.js"></script>
+</body>
+</html>

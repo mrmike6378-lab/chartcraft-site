@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>North Node Calculator — What Is My North Node Sign? | ChartCraft</title>
+<meta name="description" content="What is my North Node sign? Find your North Node (true node) sign and exact degree from your birth date, your South Node opposite, and your house with a birth time.">
+<meta property="og:title" content="North Node Calculator — What Is My North Node Sign? | ChartCraft">
+<meta property="og:description" content="Your North Node sign, exact degree and South Node from your birth date — true node method, house with birth time. Free, no sign-up, calculated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/north-node.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>North Node Calculator — What Is My North Node Sign?</h1>
+    <p class="lede">The <strong>North Node</strong> is where the Moon's orbit crosses the Sun's path heading north — in astrology, your growth direction, with the <strong>South Node</strong> opposite marking your comfort zone. It changes sign every 18 months or so. Enter your birth date for your North Node sign and exact degree; add a birth time and place to see its house. Method: <strong>true node</strong>, stated plainly.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>The nodes travel backwards through the zodiac, completing the circle in about 18.6 years.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">Date only is enough — Saturn moves a few arcminutes a day. Add a birth time and place if you know them, for the most exact natal degree.</p>
+      <form class="calc" id="nn-form">
+        <div><label for="nn-date">Birth date</label><input type="date" id="nn-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="nn-time">Birth time (optional)</label><input type="time" id="nn-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="nn-unknown"> I don't know my birth time</label></div>
+        <div><label for="nn-city">Birth place</label><select id="nn-city"></select></div>
+        <div><button class="btn" type="submit">Find my North Node</button></div>
+      </form>
+      <div id="nn-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
+          <div><label for="nn-lat">Latitude</label><input type="number" step="0.0001" id="nn-lat" placeholder="e.g. 51.5074"></div>
+          <div><label for="nn-lon">Longitude</label><input type="number" step="0.0001" id="nn-lon" placeholder="e.g. -0.1278"></div>
+          <div><label for="nn-tz">Timezone (IANA)</label><input type="text" id="nn-tz" placeholder="e.g. Europe/London"></div>
+        </div>
+      </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="nn-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">☊</div>
+        <p class="rc-label">Your North Node is in</p>
+        <div class="bigscore" id="nn-sign"></div>
+        <p id="nn-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4 id="nn-title"></h4><p id="nn-text"></p></div>
+      <div class="reading"><h4>Your North Node house</h4><p id="nn-house"></p></div>
+      <p class="hint" id="nn-note"></p>
+      <p class="crosslink">The nodes are one axis in a whole chart — see yours alongside Sun, Moon and Rising in the <a href="birth-chart.html">Birth Chart Calculator</a>.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>The true node wobbles as it travels — near a sign change, the exact degree on your birth date decides your sign.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>North Node, South Node, and the true-node method</h2>
+    <div class="prose">
+      <p>The lunar nodes are the two points where the Moon's orbit crosses the ecliptic, the Sun's apparent path. Astrologers read the North Node as a direction of growth — qualities to develop — and the South Node, always exactly opposite, as familiar territory that can become a rut. It is an interpretive framework for self-reflection, not a fate: this calculator gives you the position, honestly computed.</p>
+      <h3>True node vs mean node</h3>
+      <p>There are two conventions. The <strong>mean node</strong> is a smoothed average; the <strong>true node</strong> is the actual osculating node at your birth moment, wobbles and all — the modern default, and the method used here. The two can differ by up to about 1½ degrees, so they agree on the sign except near sign boundaries, where this page flags it. Our calculation reproduces published true-node ingress dates (Aries 17 July 2023, Pisces 11 January 2025, Aquarius 27 July 2026) in accuracy testing. Houses use the whole-sign system and are shown only with a birth time and place — without them, we say so instead of guessing.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="saturn-sign.html"><img class="rel-img" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield" loading="lazy"><span class="rel-body"><h3>Saturn Sign Calculator</h3><p>The sign of discipline and life lessons — exact degree, element, sign-change honesty.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Do I need my birth time for my North Node sign?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>For the <strong>sign</strong>, almost never — the node stays in a sign for about 18 months, so your birth date settles it except within a day of a sign change, which we flag. For the <strong>house</strong>, yes: houses depend on your Ascendant, which changes sign every two hours, so without a birth time and place we withhold the house rather than guess.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">True node or mean node — which do you use?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>The <strong>true node</strong>: the actual osculating node of the Moon's orbit at your birth moment, computed from the Moon's real position and velocity. The mean node is a smoothed average and can sit up to about 1½ degrees away; near a sign boundary the two conventions can give different signs, and we flag those cases.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What is my South Node?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Always exactly opposite your North Node — same degree, opposite sign. It is shown in your result above. Astrologers read it as your comfort zone: strengths that come easily and can become a rut.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my birth data kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. The calculation runs <strong>in your browser</strong>: your date, time and place are never uploaded, stored, or written to cookies. There is no account and nothing to sign up for.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a><a href="saturn-sign.html">Saturn Sign</a><a href="jupiter-sign.html">Jupiter Sign</a><a href="north-node.html">North Node</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 60 of 60 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/north-node.js"></script>
+</body>
+</html>
