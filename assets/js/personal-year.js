@@ -19,6 +19,19 @@ const PY_THEMES = {
   22: ['Master number 22 — the builder', 'A 22 personal year carries the themes of a 4 year (building, order, foundations) at larger scale: turning a vision into something real and lasting. It is read as ambitious, practical, and demanding of honest effort.']
 };
 
+function universalYear(year) {
+  const digits = String(year).split('').map(Number);
+  let total = digits.reduce((a, b) => a + b, 0);
+  const steps = [digits.join(' + ') + ' = ' + total];
+  while (total > 9 && total !== 11 && total !== 22) {
+    const d = String(total).split('').map(Number);
+    const next = d.reduce((a, b) => a + b, 0);
+    steps.push(d.join(' + ') + ' = ' + next);
+    total = next;
+  }
+  return { number: total, root: total === 11 ? 2 : total === 22 ? 4 : total, steps };
+}
+
 function personalYear(month, day, year) {
   const digits = (String(month) + String(day) + String(year)).split('').map(Number);
   const steps = [];
@@ -51,6 +64,13 @@ function personalYear(month, day, year) {
     $('py-next').textContent = 'Next year (' + (thisYear + 1) + ') your personal year becomes ' + nxt.number +
       (nxt.number > 9 ? ' (master number, root ' + nxt.root + ')' : '') + ' — ' + PY_THEMES[nxt.number][0].toLowerCase() +
       '. Worked: ' + nxt.steps.join(' → ') + '.';
+    const uy = universalYear(thisYear);
+    const uyNext = universalYear(thisYear + 1);
+    $('py-universal').textContent = 'The Universal Year for ' + thisYear + ' is ' + uy.number +
+      (uy.number > 9 ? ' (master number, root ' + uy.root + ')' : '') + ' — ' + PY_THEMES[uy.number][0].toLowerCase() +
+      ' for everyone (' + uy.steps.join(' → ') + '). ' + (thisYear + 1) + ' is Universal Year ' + uyNext.number +
+      (uyNext.number > 9 ? ' (master number, root ' + uyNext.root + ')' : '') + ' — ' + PY_THEMES[uyNext.number][0].toLowerCase() +
+      ' (' + uyNext.steps.join(' → ') + '). The Universal Year is the shared backdrop; your Personal Year is how it lands for you. Themes, not predictions.';
     $('py-note').textContent = 'Method: birth month + birth day + calendar year, digits summed and reduced to 1–9, keeping 11 and 22 as master numbers. Personal years run January to December in this method; some numerologists start the cycle at your birthday — if yours is late in the year, read the current theme as blending into the next. Entertainment and self-reflection only: themes, not predictions.';
 
     const res = $('py-result');
