@@ -197,3 +197,15 @@ function trueNodeLon(date){
   const years = (t - Date.UTC(2000, 0, 1, 12)) / (365.25 * 86400000);
   return ((lon + years * 50.29 / 3600) % 360 + 360) % 360;
 }
+
+/* Mean Black Moon Lilith: mean longitude of the Moon's apogee (the empty
+   focus of the lunar orbit), Meeus mean-elements polynomial. The apogee is
+   opposite the mean perigee longitude. Disclosed as MEAN on the page —
+   true/osculating Lilith can differ by several degrees. */
+function meanLilithLon(date) {
+  const jd = date.getTime() / 86400000 + 2440587.5;
+  const T = (jd - 2451545.0) / 36525;
+  const perigee = 83.3532465 + 4069.0137287 * T - 0.0103200 * T * T
+    - (T * T * T) / 80053 + (T * T * T * T) / 18999000;
+  return ((perigee + 180) % 360 + 360) % 360;
+}

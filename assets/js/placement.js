@@ -6,6 +6,20 @@
 'use strict';
 
 const PLACEMENT_TEXT = {
+  Lilith: [
+    "Lilith in Aries points to raw, unapologetic desire — the part of you that wants to act first and explain later. The practice is channelling that fire into chosen battles rather than reflexive ones.",
+    "Lilith in Taurus is about appetite and the body — sensuality, comfort and ownership claimed without apology. The practice is enjoying what you have without needing to possess more.",
+    "Lilith in Gemini is the unsayable thought — curiosity that breaks taboos and questions every story. The practice is speaking the sharp truth kindly enough to be heard.",
+    "Lilith in Cancer guards the tender, private self — needs that were never meant to be negotiated away. The practice is letting yourself be cared for without armour.",
+    "Lilith in Leo wants to be seen in full — creative, dramatic, unashamed. The practice is taking the stage for joy, not only for approval.",
+    "Lilith in Virgo is the wild mind inside the orderly life — discernment that refuses to be tamed into mere service. The practice is letting good enough be good enough.",
+    "Lilith in Libra exposes the cost of keeping the peace — desire and fairness claimed inside partnership. The practice is honest wanting, stated plainly.",
+    "Lilith in Scorpio is intensity without flinching — intimacy, power and truth at full depth. The practice is trust: letting closeness be safe.",
+    "Lilith in Sagittarius is the untamed seeker — belief and freedom that refuse small cages. The practice is adventure with a compass.",
+    "Lilith in Capricorn is ambition without apology — authority claimed on your own terms. The practice is building power that does not require hardness.",
+    "Lilith in Aquarius is the outsider's gift — originality that will not be normalised. The practice is belonging without surrendering the difference.",
+    "Lilith in Pisces dissolves boundaries — longing, imagination and compassion without limits. The practice is dreaming deeply while keeping one foot on the shore."
+  ],
   Jupiter: [
     "Jupiter in Aries grows through courage and first moves. Luck tends to meet you when you start things, lead, and back yourself publicly. The practice is pacing: expansion works best when you finish the last bold beginning.",
     "Jupiter in Taurus grows through building and enjoying. Luck tends to meet you through steady work, good taste and things that last. The practice is generosity — sharing the abundance instead of only storing it.",
@@ -114,12 +128,12 @@ const PLACEMENT_TEXT = {
 
     const pos = cfg.body === 'Rising'
       ? signOf(ascendant(utc, place.lat, place.lon))
-      : signOf(planetLon(cfg.body, utc));
+      : signOf(cfg.body === 'Lilith' ? meanLilithLon(utc) : planetLon(cfg.body, utc));
 
     $('pl-sign').textContent = pos.glyph + ' ' + pos.name;
     $('pl-pos').textContent = cfg.body === 'Rising'
       ? 'Your Ascendant was at ' + fmtDeg(pos.deg) + ' of ' + pos.name + ' (' + pos.element + ' sign) for ' + place.name + ' at your birth moment.'
-      : (cfg.body === 'Sun' ? 'The Sun' : cfg.body) + ' was at ' + fmtDeg(pos.deg) + ' of ' + pos.name + ' (' + pos.element + ' sign) at your birth moment.';
+      : (cfg.body === 'Sun' ? 'The Sun' : cfg.body === 'Lilith' ? 'Mean Black Moon Lilith' : cfg.body) + ' was at ' + fmtDeg(pos.deg) + ' of ' + pos.name + ' (' + pos.element + ' sign) at your birth moment.';
     $('pl-title').textContent = cfg.body === 'Rising'
       ? pos.name + ' Rising — how the world first meets you'
       : cfg.body === 'Sun'
@@ -133,8 +147,9 @@ const PLACEMENT_TEXT = {
     if (cfg.body === 'Rising' && (pos.deg < 2 || pos.deg > 28)) {
       note = 'Your Ascendant sits within two degrees of a sign boundary, so a birth time out by even 15–20 minutes could move it into the neighbouring sign. If your time is approximate, treat this result as likely rather than certain.';
     } else if (unknown) {
-      const early = signOf(planetLon(cfg.body, zonedTimeToUTC(d.y, d.m, d.d, 0, 30, place.tz)));
-      const late  = signOf(planetLon(cfg.body, zonedTimeToUTC(d.y, d.m, d.d, 23, 30, place.tz)));
+      const lonAt = dt => cfg.body === 'Lilith' ? meanLilithLon(dt) : planetLon(cfg.body, dt);
+      const early = signOf(lonAt(zonedTimeToUTC(d.y, d.m, d.d, 0, 30, place.tz)));
+      const late  = signOf(lonAt(zonedTimeToUTC(d.y, d.m, d.d, 23, 30, place.tz)));
       const subject = cfg.body === 'Sun' ? 'The Sun' : cfg.body;
       note = (early.index !== late.index)
         ? 'Cusp day: ' + subject + ' changed signs on your birth date, so without a birth time your ' + cfg.label + ' could be ' + early.name + ' or ' + late.name + '. Printed date tables are only approximate on cusp days — the exact degree decides, and a birth time settles it.'
@@ -142,6 +157,7 @@ const PLACEMENT_TEXT = {
     } else if (cfg.body !== 'Rising' && (pos.deg < 1 || pos.deg > 29)) {
       note = 'Cusp result: this placement sits within one degree of a sign boundary, so a birth time out by a day — or, on the cusp day itself, by hours — could move it into the neighbouring sign. The exact degree above is what decides it.';
     }
+    if (cfg.body === 'Lilith') note += (note ? ' ' : '') + 'Method: Mean Black Moon Lilith — the Moon\'s mean apogee. True (osculating) Lilith can differ by several degrees; most chart software defaults to mean, as here.';
     $('pl-note').textContent = note;
     res.scrollIntoView({ behavior: 'smooth' });
   });
