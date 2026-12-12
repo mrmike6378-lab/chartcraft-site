@@ -496,3 +496,6 @@ figure.band.cap-sm .img-band{height:210px; object-fit:cover}
 .logo{display:inline-flex;align-items:center;gap:2px}
 .logo-img{width:30px;height:30px;flex:none}
 .foot-brand .logo-img{width:26px;height:26px}
+
+/* AST-CNT-002 live-QA fix: keep auto-scrolled calculator results clear of the sticky header */
+#pl-result, #result, section[id]{scroll-margin-top:96px}
