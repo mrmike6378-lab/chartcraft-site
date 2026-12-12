@@ -504,3 +504,5 @@ figure.band.cap-sm .img-band{height:210px; object-fit:cover}
 .method-chip{cursor:pointer;font-family:var(--font-body)}
 .method-chip.active{border-color:var(--gold);color:var(--gold);background:rgba(230,200,122,.12)}
 #name-result{scroll-margin-top:96px}
+#num-result{scroll-margin-top:96px}
+.result-card{scroll-margin-top:96px}
