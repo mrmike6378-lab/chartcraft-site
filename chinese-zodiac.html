@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Chinese Zodiac Calculator — What Is My Chinese Zodiac Sign? | ChartCraft</title>
+<meta name="description" content="Chinese zodiac calculator: enter your full birth date for your animal, element and yin/yang — with the Lunar New Year boundary handled correctly for January and February births.">
+<meta property="og:title" content="Chinese Zodiac Calculator — What Is My Chinese Zodiac Sign? | ChartCraft">
+<meta property="og:description" content="Your Chinese zodiac animal and element from your full birth date, Lunar New Year boundary included. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/chinese-zodiac.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Chinese Zodiac Calculator — What Is My Chinese Zodiac Sign?</h1>
+    <p class="lede">Your <strong>Chinese zodiac sign</strong> is set by the lunar year you were born in — which does <em>not</em> start on 1 January. If you were born in January or February, a calendar-year table can easily give you the wrong animal. Enter your full birth date: we compute that year's <strong>Lunar New Year</strong> boundary astronomically, then give your animal, element and yin/yang.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>Twelve animals, five elements, sixty-year cycle — your exact birth date decides where you fall.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">Your full birth date — January and February births need the exact day.</p>
+      <form class="calc" id="cz-form">
+        <div><label for="cz-date">Birth date</label><input type="date" id="cz-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><button class="btn" type="submit">Find my Chinese zodiac sign</button></div>
+      </form>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="cz-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="pl-glyph">☯</div>
+        <div class="pl-role">Your Chinese zodiac sign is</div>
+        <div class="bigscore" id="cz-sign" style="font-size:2.2rem"></div>
+        <p id="cz-detail" style="color:var(--ink);margin:.4em 0 0"></p>
+      </div>
+      <div class="reading"><p id="cz-text"></p></div>
+      <p class="hint" id="cz-note"></p>
+      <p class="crosslink">Pair it with your western <a href="sun-sign.html">Sun sign</a> — two zodiacs, two lenses.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>Eight phases, one 29.5-day cycle — waxing builds, waning releases.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>Animal, element, and the boundary that matters</h2>
+    <div class="prose">
+      <p>The Chinese zodiac cycles through <strong>twelve animals</strong> (Rat to Pig), each year also carrying one of <strong>five elements</strong> (Wood, Fire, Earth, Metal, Water) and a <strong>yin or yang</strong> polarity — a sixty-year cycle in total. The animal is read as your core temperament; the element colours how it expresses.</p>
+      <h3>Why January and February births get mislabelled</h3>
+      <p>The zodiac year begins at <strong>Lunar New Year</strong>, which falls between 21 January and 20 February. Born before that date, you belong to the <em>previous</em> animal year. This calculator computes the boundary for your birth year astronomically — the second new moon after the winter solstice, China time — and shows it in your result.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="north-node.html"><img class="rel-img" src="assets/img/mid-moon.jpg" alt="A full moon glowing through thin cloud in a purple night sky" loading="lazy"><span class="rel-body"><h3>North Node Calculator</h3><p>Your growth direction: true node sign, exact degree, South Node opposite.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What is my Chinese zodiac sign?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Enter your full birth date above for your animal, element and yin/yang. The exact day matters for January and February births because the zodiac year starts at <strong>Lunar New Year</strong>, not 1 January.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">I was born in January — which animal am I?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Almost always the <strong>previous</strong> year's animal, since Lunar New Year falls between 21 January and 20 February. Your result shows the exact boundary date for your birth year.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">What does the element mean?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Each animal year carries one of five elements — Wood, Fire, Earth, Metal, Water — cycling every ten years with yin/yang polarity. A Fire Dragon and a Water Dragon share a temperament with very different colouring.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a><a href="chinese-zodiac.html">Moon Phase</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a><a href="saturn-sign.html">Saturn Sign</a><a href="jupiter-sign.html">Jupiter Sign</a><a href="north-node.html">North Node</a><a href="lilith-sign.html">Lilith Sign</a>
+      <a href="life-path.html">Life Path</a><a href="personal-year.html">Personal Year</a><a href="name-numerology.html">Name Numerology</a><a href="numerology.html">Numerology</a>
+      <a href="chinese-zodiac.html">Chinese Zodiac</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 91 of 91 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/chinese-zodiac.js"></script>
+</body>
+</html>
