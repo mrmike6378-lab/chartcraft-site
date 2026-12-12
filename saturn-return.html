@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="p:domain_verify" content="1cd42702d5bcad3a050143fef7c99702">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NEXMLR23T4"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NEXMLR23T4');
+</script>
+<title>Saturn Return Calculator — When Is Yours? | ChartCraft</title>
+<meta name="description" content="When is your Saturn return? Enter your birth date to see your natal Saturn sign and degree, your 1st, 2nd and 3rd Saturn return windows with exact dates, and which phase you are in now.">
+<meta property="og:title" content="Saturn Return Calculator — When Is Yours? | ChartCraft">
+<meta property="og:description" content="Your 1st, 2nd and 3rd Saturn return windows and exact dates from your birth date — timing only, no doom. Free, no sign-up, calculated in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrmike6378-lab.github.io/chartcraft-site/saturn-return.html">
+<meta property="og:image" content="https://mrmike6378-lab.github.io/chartcraft-site/og-image.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/playfair-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+  <nav>
+    <a href="birth-chart.html">Birth Chart</a>
+    <a href="moon-sign.html">Moon Sign</a>
+    <a href="life-path.html">Life Path</a>
+    <a href="synastry.html">Compatibility</a>
+    <a href="about.html">About</a>
+    <span class="nav-pill">Free · No sign-up</span>
+    <span class="moon-chip" id="moon-chip" hidden><canvas id="moon-canvas" width="30" height="30" aria-hidden="true"></canvas><span id="moon-text">Tonight’s Moon</span></span>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Free calculator · No sign-up</p>
+    <h1>Saturn Return Calculator — When Is Yours?</h1>
+    <p class="lede">Saturn takes about <strong>29½ years</strong> to travel the whole zodiac and return to the exact degree it held when you were born. That homecoming — your <strong>Saturn return</strong> — happens around ages 29, 59 and 88. Enter your birth date to see your natal Saturn, all three return windows with exact dates, and which phase you are in now. Timing only: no doom, no predictions.</p>
+  </div>
+
+  <figure class="band">
+    <img class="img-band" src="assets/img/band-planets.jpg" alt="Two golden planets glowing in a deep purple starfield">
+    <figcaption>Saturn is the slowest of the traditional planets — one full lap of your chart takes nearly three decades.</figcaption>
+  </figure>
+
+  <section style="padding-top:10px">
+    <div class="toolbox">
+      <h2 class="tool-title">Your birth date</h2>
+      <p class="tool-sub">Date only is enough — Saturn moves a few arcminutes a day. Add a birth time and place if you know them, for the most exact natal degree.</p>
+      <form class="calc" id="sr-form">
+        <div><label for="sr-date">Birth date</label><input type="date" id="sr-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div><label for="sr-time">Birth time (optional)</label><input type="time" id="sr-time">
+          <label class="checkline" style="margin-top:8px"><input type="checkbox" id="sr-unknown"> I don't know my birth time</label></div>
+        <div><label for="sr-city">Birth place</label><select id="sr-city"></select></div>
+        <div><button class="btn" type="submit">Find my Saturn return</button></div>
+      </form>
+      <div id="sr-manual" class="hidden" style="margin-top:16px">
+        <div class="manual-grid">
+          <div><label for="sr-lat">Latitude</label><input type="number" step="0.0001" id="sr-lat" placeholder="e.g. 51.5074"></div>
+          <div><label for="sr-lon">Longitude</label><input type="number" step="0.0001" id="sr-lon" placeholder="e.g. -0.1278"></div>
+          <div><label for="sr-tz">Timezone (IANA)</label><input type="text" id="sr-tz" placeholder="e.g. Europe/London"></div>
+        </div>
+      </div>
+      <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
+    </div>
+
+    <div id="sr-result" class="hidden" style="margin-top:28px">
+      <div class="result-card">
+        <div class="rc-glyph">♄</div>
+        <p class="rc-label">Your natal Saturn is in</p>
+        <div class="bigscore" id="sr-sign"></div>
+        <p id="sr-pos" style="color:var(--muted)"></p>
+      </div>
+      <div class="reading"><h4>Where you are in the cycle</h4><p id="sr-phase"></p></div>
+      <table class="results">
+        <thead><tr><th>Return</th><th>Window (within 3°)</th><th>Exact date(s)</th><th>Age</th><th>Status</th></tr></thead>
+        <tbody id="sr-rows"></tbody>
+      </table>
+      <p class="hint" id="sr-note"></p>
+      <p class="crosslink">Saturn is one placement in a whole chart. See it alongside your Sun, Moon, Rising, Mercury, Venus and Mars signs in your <a href="birth-chart.html">full birth chart</a>, or start with your <a href="sun-sign.html">Sun sign</a> and <a href="moon-sign.html">Moon sign</a>.</p>
+    </div>
+  </section>
+
+  <figure class="band reveal">
+    <img class="img-band" src="assets/img/step-compute.jpg" alt="A brass telescope on a stone terrace pointed up at the Milky Way" loading="lazy">
+    <figcaption>Because Saturn retrogrades every year, it often crosses your natal degree three times — direct, backwards, direct again.</figcaption>
+  </figure>
+
+  <section class="reveal">
+    <p class="eyebrow">The meaning</p>
+    <h2>What a Saturn return is — and is not</h2>
+    <div class="prose">
+      <p>In astrology, Saturn is read as the planet of structure, responsibility and time. Its return to your natal degree is traditionally treated as a threshold season: the first, around age 29, is associated with stepping into adult life on your own terms; the second, around 59, with redefining your role and legacy; the third, around 88, with reflection and distillation. Those are interpretive themes for self-reflection — this calculator gives you the <strong>timing</strong>, and makes no claims about what will happen in your life.</p>
+      <h3>How the dates are calculated</h3>
+      <p>Your natal Saturn degree is computed from your birth moment with a precision astronomy engine. Each return's exact date is then found by tracking transiting Saturn until it crosses that same degree — including the retrograde loop, which is why some returns have three exact dates spread over several months. The <strong>window</strong> shown is the span during which transiting Saturn stays within 3 degrees of your natal degree, the period astrologers usually treat as the return season. The same calculation reproduces published Saturn sign-ingress dates (for example Saturn entering Pisces on 7 March 2023 and re-entering Aries on 14 February 2026) in our accuracy testing.</p>
+    </div>
+  </section>
+
+  <section class="reveal"><p class="eyebrow">Keep exploring</p><h2>You may also like</h2><div class="related"><a class="rel-card" href="birth-chart.html"><img class="rel-img" src="assets/img/card-birth-chart.jpg" alt="A telescope beneath the Milky Way in a purple night sky" loading="lazy"><span class="rel-body"><h3>Birth Chart Calculator</h3><p>Your full chart wheel: Sun, Moon, Rising, Mercury, Venus and Mars for your exact birth moment.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="sun-sign.html"><img class="rel-img" src="assets/img/signs-atlas.jpg" alt="An antique celestial atlas page: a golden zodiac chart engraved on deep indigo-purple paper" loading="lazy"><span class="rel-body"><h3>Sun Sign Calculator</h3><p>What is my zodiac sign? Exact degree, element, and honest cusp-day handling.</p><span class="rel-go">Try it free →</span></span></a><a class="rel-card" href="life-path.html"><img class="rel-img" src="assets/img/card-life-path.jpg" alt="An open journal with handwritten numbers beside a brass calculator" loading="lazy"><span class="rel-body"><h3>Life Path Number</h3><p>Numerology's core number from your birth date — including master numbers 11, 22 and 33.</p><span class="rel-go">Try it free →</span></span></a></div></section>
+
+  <section class="reveal">
+<p class="eyebrow">Questions</p>
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">At what age does the Saturn return happen?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Saturn's orbit takes about 29.5 years, so the returns fall around ages <strong>29–30, 58–60 and 87–90</strong>. The exact dates depend on your natal Saturn degree and on Saturn's retrograde loops, which is why a calculator beats an age table.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Why does my return have three exact dates?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Saturn appears to move backwards (retrograde) for about four and a half months each year. If that loop straddles your natal degree, Saturn crosses it three times: once moving forward, once backwards, and once forward again. All three are real exact passes, and this calculator lists every one.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Do I need my birth time?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>No. Saturn moves only a few arcminutes per day, so your birth date alone fixes your natal Saturn degree closely enough that the return windows shift by days at most. A birth time and place make the degree fully exact.</p></div></div></div>
+<div class="faq-item"><h3 class="faq-h"><button class="faq-q" type="button" aria-expanded="false">Is my birth data kept private?<span class="faq-ic" aria-hidden="true">+</span></button></h3><div class="faq-a"><div><p>Completely. The calculation runs <strong>in your browser</strong>: your date, time and place are never uploaded, stored, or written to cookies. There is no account and nothing to sign up for.</p></div></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img class="logo-img" src="assets/logo/logo-mark-512.png" alt="" width="30" height="30"> ChartCraft</a>
+      <p>Free astrology and numerology calculators, computed from the real sky at your birth moment — in your browser, with nothing uploaded.</p>
+    </div>
+    <div class="foot-col"><h4>Calculators</h4>
+      <a href="birth-chart.html">Birth Chart</a><a href="sun-sign.html">Sun Sign</a><a href="moon-sign.html">Moon Sign</a>
+      <a href="rising-sign.html">Rising Sign</a><a href="venus-sign.html">Venus Sign</a>
+      <a href="mars-sign.html">Mars Sign</a><a href="mercury-sign.html">Mercury Sign</a>
+      <a href="saturn-return.html">Saturn Return</a>
+      <a href="life-path.html">Life Path</a><a href="synastry.html">Compatibility</a>
+    </div>
+    <div class="foot-col"><h4>ChartCraft</h4>
+      <a href="about.html">About</a><a href="privacy.html">Privacy</a>
+      <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
+    </div>
+    <div class="foot-col"><h4>How we calculate</h4>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 48 of 48 checks in development testing.</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 ChartCraft (working placeholder brand). Your birth data is calculated in your browser and is never transmitted or stored.</p>
+    <p class="disclaimer">For entertainment and self-reflection only. Astrology readings are not scientific findings and are not a substitute for professional medical, legal, financial or psychological advice. We make no guarantees about outcomes of any kind.</p>
+  </div>
+</div></footer>
+
+<script src="assets/js/astronomy.browser.js"></script>
+<script src="assets/js/astro.js"></script>
+<script src="assets/js/saturn-return.js"></script>
+</body>
+</html>
