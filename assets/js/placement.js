@@ -1,7 +1,8 @@
-/* ChartCraft placement pages (AST-CNT-001) — one shared calculator for the
-   Rising / Venus / Mars / Mercury landing pages. Page sets window.PLACEMENT
-   = { body:'Venus'|'Mars'|'Mercury'|'Rising', label:'Venus sign', glyph:'♀' }
-   before loading this file. Texts are original, entertainment-framed. */
+/* ChartCraft placement pages (AST-CNT-001/002) — one shared calculator for the
+   Sun / Rising / Venus / Mars / Mercury landing pages. Page sets window.PLACEMENT
+   = { body:'Sun'|'Venus'|'Mars'|'Mercury'|'Rising', label:'Sun sign', glyph:'☉' }
+   before loading this file. Sun readings reuse SUN_TEXT from interp.js.
+   Texts are original, entertainment-framed. */
 'use strict';
 
 const PLACEMENT_TEXT = {
@@ -59,8 +60,9 @@ const PLACEMENT_TEXT = {
   $('pl-form').addEventListener('submit', e => {
     e.preventDefault();
     const d = parseDateInput('pl-date'); if (!d) return;
-    const unknown = $('pl-unknown').checked;
-    const t = unknown ? { h: 12, mi: 0 } : (parseTimeInput('pl-time') || { h: 12, mi: 0 });
+    const enteredTime = parseTimeInput('pl-time');
+    const unknown = $('pl-unknown').checked || !enteredTime;
+    const t = unknown ? { h: 12, mi: 0 } : enteredTime;
     const place = readPlace('pl');
     if (isNaN(place.lat) || isNaN(place.lon)) { alert('Please enter valid coordinates for your birth place.'); return; }
     let utc;
@@ -89,11 +91,15 @@ const PLACEMENT_TEXT = {
     $('pl-sign').textContent = pos.glyph + ' ' + pos.name;
     $('pl-pos').textContent = cfg.body === 'Rising'
       ? 'Your Ascendant was at ' + fmtDeg(pos.deg) + ' of ' + pos.name + ' (' + pos.element + ' sign) for ' + place.name + ' at your birth moment.'
-      : cfg.body + ' was at ' + fmtDeg(pos.deg) + ' of ' + pos.name + ' (' + pos.element + ' sign) at your birth moment.';
+      : (cfg.body === 'Sun' ? 'The Sun' : cfg.body) + ' was at ' + fmtDeg(pos.deg) + ' of ' + pos.name + ' (' + pos.element + ' sign) at your birth moment.';
     $('pl-title').textContent = cfg.body === 'Rising'
       ? pos.name + ' Rising — how the world first meets you'
-      : cfg.body + ' in ' + pos.name;
-    $('pl-text').textContent = cfg.body === 'Rising' ? RISING_TEXT[pos.index] : PLACEMENT_TEXT[cfg.body][pos.index];
+      : cfg.body === 'Sun'
+        ? pos.name + ' Sun — your core self'
+        : cfg.body + ' in ' + pos.name;
+    $('pl-text').textContent = cfg.body === 'Rising' ? RISING_TEXT[pos.index]
+      : cfg.body === 'Sun' ? SUN_TEXT[pos.index]
+      : PLACEMENT_TEXT[cfg.body][pos.index];
 
     let note = '';
     if (cfg.body === 'Rising' && (pos.deg < 2 || pos.deg > 28)) {
@@ -101,9 +107,12 @@ const PLACEMENT_TEXT = {
     } else if (unknown) {
       const early = signOf(planetLon(cfg.body, zonedTimeToUTC(d.y, d.m, d.d, 0, 30, place.tz)));
       const late  = signOf(planetLon(cfg.body, zonedTimeToUTC(d.y, d.m, d.d, 23, 30, place.tz)));
+      const subject = cfg.body === 'Sun' ? 'The Sun' : cfg.body;
       note = (early.index !== late.index)
-        ? 'Note: ' + cfg.body + ' changed signs on your birth date, so without a birth time your ' + cfg.label + ' could be ' + early.name + ' or ' + late.name + '. A birth time settles it.'
-        : cfg.body + ' stayed in ' + pos.name + ' for your whole birth date, so this result is certain even without a birth time.';
+        ? 'Cusp day: ' + subject + ' changed signs on your birth date, so without a birth time your ' + cfg.label + ' could be ' + early.name + ' or ' + late.name + '. Printed date tables are only approximate on cusp days — the exact degree decides, and a birth time settles it.'
+        : subject + ' stayed in ' + pos.name + ' for your whole birth date, so this result is certain even without a birth time.';
+    } else if (cfg.body !== 'Rising' && (pos.deg < 1 || pos.deg > 29)) {
+      note = 'Cusp result: this placement sits within one degree of a sign boundary, so a birth time out by a day — or, on the cusp day itself, by hours — could move it into the neighbouring sign. The exact degree above is what decides it.';
     }
     $('pl-note').textContent = note;
     res.scrollIntoView({ behavior: 'smooth' });
