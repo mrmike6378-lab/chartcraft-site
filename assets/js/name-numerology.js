@@ -39,6 +39,35 @@ function destinyNumber(name, table) {
   return { number: total, root, steps, letters: letters.length };
 }
 
+const SOUL_TEXT = {
+  1:'independence — to stand on your own and originate', 2:'harmony — peace, partnership and being truly met',
+  3:'expression — joy, creativity and being heard', 4:'security — order, stability and solid ground',
+  5:'freedom — variety, movement and experience', 6:'love and home — care given and received',
+  7:'understanding — truth, study and inner quiet', 8:'achievement — mastery, recognition and resources',
+  9:'compassion — service and a wider good',
+  11:'master number — inspiration and spiritual insight (root 2)',
+  22:'master number — building something lasting (root 4)',
+  33:'master number — healing and teaching through love (root 6)'
+};
+
+/* Soul urge (heart's desire): vowels only. Y-rule disclosed on page:
+   Y counts as a vowel only when the name contains no A/E/I/O/U. */
+function soulUrgeNumber(name, table) {
+  const letters = name.toUpperCase().split('').filter(ch => table[ch]);
+  const hasVowel = letters.some(ch => 'AEIOU'.indexOf(ch) !== -1);
+  const vowels = letters.filter(ch => 'AEIOU'.indexOf(ch) !== -1 || (!hasVowel && ch === 'Y'));
+  if (!vowels.length) return null;
+  let total = vowels.reduce((a, ch) => a + table[ch], 0);
+  const steps = [vowels.map(ch => ch + '=' + table[ch]).join('  ') + '  →  total ' + total];
+  while (total > 9 && total !== 11 && total !== 22 && total !== 33) {
+    const d = String(total).split('').map(Number);
+    const next = d.reduce((a, b) => a + b, 0);
+    steps.push(d.join(' + ') + ' = ' + next);
+    total = next;
+  }
+  return { number: total, steps, yUsed: !hasVowel && vowels.indexOf('Y') !== -1 };
+}
+
 (function () {
   const $ = id => document.getElementById(id);
   let method = 'pythagorean';
@@ -66,6 +95,13 @@ function destinyNumber(name, table) {
     $('name-title').textContent = r.number + ' — ' + DESTINY_TEXT[r.number][0];
     $('name-text').textContent = DESTINY_TEXT[r.number][1];
     $('name-working').textContent = r.steps.join('   ·   ');
+    const su = soulUrgeNumber(name, table);
+    $('name-soul').textContent = su
+      ? 'Your soul urge (heart\'s desire) number is ' + su.number + ' by the ' + methodName +
+        ' method — read as an inner longing for ' + SOUL_TEXT[su.number] + '. Vowels only: ' +
+        su.steps.join('   ·   ') + '.' +
+        (su.yUsed ? ' Y was counted as a vowel because the name contains no A, E, I, O or U.' : '')
+      : 'No vowels found, so no soul urge number can be worked out for this name.';
     $('name-note').textContent = 'Method: ' + methodName + ' letter values summed across your full name as entered, reduced to 1–9 keeping master numbers 11, 22 and 33. ' +
       (method === 'pythagorean'
         ? 'Pythagorean assigns 1–9 in alphabetical order. Try the Chaldean toggle above to compare — Chaldean uses sound-based values and no letter is worth 9.'

@@ -79,6 +79,10 @@ function numPersonalYear(m, d, year){
     $('num-py-text').textContent = 'Personal year ' + py.number + ' in ' + thisYear + ' — ' + NUM_THEME[py.number] +
       '. Worked: ' + py.steps + '. Next year (' + (thisYear + 1) + ') it becomes ' + pyNext.number +
       ' — ' + NUM_THEME[pyNext.number] + ' (' + pyNext.steps + ').';
+    const bd = numReduce(d, [11, 22]);
+    $('num-birthday').textContent = 'Your birthday number is ' + bd + ' (from day ' + d +
+      (bd !== d ? ', reduced' + (bd > 9 ? ' and kept as a master number' : '') : '') +
+      ') — read as a supporting talent: ' + NUM_THEME[bd] + '.';
     $('num-note').textContent = 'Methods: Life Path by component reduction of your birth date (masters 11/22/33 kept); Destiny from your full name as entered, Pythagorean and Chaldean both shown (masters 11/22/33 kept); Personal Year from birth month + day + calendar year (masters 11/22 kept). Your name and birth date are processed only in your browser — never uploaded, stored, or gated behind an email. Entertainment and self-reflection only.';
 
     const res = $('num-result');
