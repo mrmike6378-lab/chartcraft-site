@@ -498,4 +498,9 @@ figure.band.cap-sm .img-band{height:210px; object-fit:cover}
 .foot-brand .logo-img{width:26px;height:26px}
 
 /* AST-CNT-002 live-QA fix: keep auto-scrolled calculator results clear of the sticky header */
-#pl-result, #sr-result, #nn-result, #result, section[id]{scroll-margin-top:96px}
+#pl-result, #sr-result, #nn-result, #py-result, #result, section[id]{scroll-margin-top:96px}
+
+/* AST-CNT-006 method toggle chips */
+.method-chip{cursor:pointer;font-family:var(--font-body)}
+.method-chip.active{border-color:var(--gold);color:var(--gold);background:rgba(230,200,122,.12)}
+#name-result{scroll-margin-top:96px}
