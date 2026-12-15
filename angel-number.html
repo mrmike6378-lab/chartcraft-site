@@ -13,7 +13,7 @@ gtag('js', new Date());
 gtag('config', 'G-NEXMLR23T4');
 </script>
 <title>Angel Number Calculator — What Is My Angel Number? | ChartCraft</title>
-<meta name="description" content="Angel number calculator: enter your birth date to find your angel number with worked steps — method disclosed, master numbers kept, no manifestation claims.">
+<meta name="description" content="Angel number calculator: find your angel number by birth date or by name, with worked steps — methods disclosed, master numbers kept, no manifestation claims.">
 <meta property="og:title" content="Angel Number Calculator — What Is My Angel Number? | ChartCraft">
 <meta property="og:description" content="Your angel number from your birth date, worked step by step, method stated plainly. Free, no sign-up.">
 <meta property="og:type" content="website">
@@ -55,10 +55,15 @@ gtag('config', 'G-NEXMLR23T4');
 
   <section style="padding-top:10px">
     <div class="toolbox">
-      <h2 class="tool-title">Your birth date</h2>
-      <p class="tool-sub">Your full birth date — every digit is summed.</p>
+      <h2 class="tool-title">Your birth date or your name</h2>
+      <p class="tool-sub">Two disclosed methods: every digit of your birth date summed, or every letter of your full name valued Pythagorean-style. Masters 11, 22 and 33 kept either way.</p>
+      <div class="chips" role="group" aria-label="Angel number method">
+        <button class="method-chip active" type="button" id="an-mode-date" aria-pressed="true">By birth date</button>
+        <button class="method-chip" type="button" id="an-mode-name" aria-pressed="false">By name</button>
+      </div>
       <form class="calc" id="an-form">
-        <div><label for="an-date">Birth date</label><input type="date" id="an-date" required min="1900-01-01" max="2100-12-31"></div>
+        <div id="an-date-wrap"><label for="an-date">Birth date</label><input type="date" id="an-date" min="1900-01-01" max="2100-12-31"></div>
+        <div id="an-name-wrap" class="hidden"><label for="an-name">Full name</label><input type="text" id="an-name" autocomplete="off" placeholder="e.g. Ada Lovelace"></div>
         <div><button class="btn" type="submit">Find my angel number</button></div>
       </form>
       <div class="tool-trust"><span>Free — no account, no email</span><span>Calculated in your browser</span><span>Your birth details are never uploaded</span></div>
@@ -88,6 +93,8 @@ gtag('config', 'G-NEXMLR23T4');
     <h2>Angel numbers, traditions compared honestly</h2>
     <div class="prose">
       <p>"Angel numbers" come from modern numerology tradition: numbers — often repeating sequences like 111 or 444, or a personal number derived from your birth date — read as thematic signposts. There is <strong>no single agreed method</strong> for a personal angel number. Some practitioners use the <strong>life path number</strong>; others sum the <strong>full birth date</strong> digit by digit; others treat whichever repeating number you keep noticing as yours.</p>
+      <h3>By name: the letter method</h3>
+      <p>The name mode values every letter of your full name by the <strong>Pythagorean</strong> table (A=1 … I=9, J=1 … R=9, S=1 … Z=8), sums them and reduces, <strong>keeping master numbers 11, 22 and 33</strong> — the same arithmetic as the destiny number, read here as your angel number. It is shown letter by letter so you can check it, and your name is processed only in your browser.</p>
       <h3>Our method, and its limits</h3>
       <p>We sum every digit of your birth date and reduce to 1–9, <strong>keeping master numbers 11, 22 and 33</strong>, with the working shown. That makes the result checkable and comparable — try the <a href="life-path.html">Life Path Calculator</a> to see the alternative tradition's answer for the same date. Readings here describe traditional themes for reflection; <strong>no manifestation, outcome or message is promised</strong>.</p>
     </div>
@@ -124,7 +131,7 @@ gtag('config', 'G-NEXMLR23T4');
       <a href="mailto:hello@PLACEHOLDER-DOMAIN">Contact</a>
     </div>
     <div class="foot-col"><h4>How we calculate</h4>
-      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 94 of 94 checks in development testing.</p>
+      <p>Positions are computed with a precision astronomy engine (astronomy-engine, MIT) and validated against published reference charts — 96 of 96 checks in development testing.</p>
     </div>
   </div>
   <div class="foot-bar">
