@@ -32,18 +32,56 @@ function angelNumber(y, m, d) {
   return { number: total, steps };
 }
 
+const AN_PYTH = { A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8 };
+function angelNumberByName(name) {
+  const letters = name.toUpperCase().split('').filter(ch => AN_PYTH[ch]);
+  if (!letters.length) return null;
+  let total = letters.reduce((a, ch) => a + AN_PYTH[ch], 0);
+  const steps = [letters.map(ch => ch + '=' + AN_PYTH[ch]).join('  ') + '  →  total ' + total];
+  while (total > 9 && total !== 11 && total !== 22 && total !== 33) {
+    const dd = String(total).split('').map(Number);
+    const next = dd.reduce((a, b) => a + b, 0);
+    steps.push(dd.join(' + ') + ' = ' + next);
+    total = next;
+  }
+  return { number: total, steps, letters: letters.length };
+}
+
 (function () {
   const $ = id => document.getElementById(id);
+  let mode = 'date';
+  const setMode = md => {
+    mode = md;
+    $('an-mode-date').classList.toggle('active', md === 'date');
+    $('an-mode-name').classList.toggle('active', md === 'name');
+    $('an-mode-date').setAttribute('aria-pressed', md === 'date');
+    $('an-mode-name').setAttribute('aria-pressed', md === 'name');
+    $('an-date-wrap').classList.toggle('hidden', md !== 'date');
+    $('an-name-wrap').classList.toggle('hidden', md !== 'name');
+  };
+  $('an-mode-date').addEventListener('click', () => setMode('date'));
+  $('an-mode-name').addEventListener('click', () => setMode('name'));
+
   $('an-form').addEventListener('submit', e => {
     e.preventDefault();
-    const v = $('an-date').value; if (!v) return;
-    const [y, m, d] = v.split('-').map(Number);
-    const r = angelNumber(y, m, d);
+    let r, working, note;
+    if (mode === 'name') {
+      r = angelNumberByName($('an-name').value.trim());
+      if (!r) { alert('Please enter a name using letters A–Z.'); return; }
+      working = 'Worked from your name, letter by letter (Pythagorean values): ' + r.steps.join('   ·   ') + '.';
+      note = 'Method, stated plainly: every letter of your full name valued by the Pythagorean table (A=1 … Z=8), summed and reduced to 1–9 keeping master numbers 11, 22 and 33 — the same arithmetic as the destiny number, read here as your angel number. Other traditions use the birth date (try the toggle above) or repeating numbers you keep noticing. There is no single agreed method; this is ours, shown in full. Your name is processed only in your browser. For reflection and entertainment — no outcome is promised or implied.';
+    } else {
+      const v = $('an-date').value; if (!v) return;
+      const [y, m, d] = v.split('-').map(Number);
+      r = angelNumber(y, m, d);
+      working = 'Worked from your birth date: ' + r.steps.join(' → ') + '.';
+      note = 'Method, stated plainly: every digit of your birth date summed, reduced to 1–9 keeping master numbers 11, 22 and 33. Other traditions identify your angel number differently — some use the life path number, some your name (try the toggle above), others the repeating numbers you keep noticing (111, 444 and so on). There is no single agreed method; this is ours, shown in full. For reflection and entertainment — no outcome is promised or implied.';
+    }
     $('an-number').textContent = r.number;
     $('an-title').textContent = r.number + ' — ' + AN_TEXT[r.number][0];
     $('an-text').textContent = AN_TEXT[r.number][1];
-    $('an-working').textContent = 'Worked from your birth date: ' + r.steps.join(' → ') + '.';
-    $('an-note').textContent = 'Method, stated plainly: every digit of your birth date summed, reduced to 1–9 keeping master numbers 11, 22 and 33. Other traditions identify your angel number differently — some use the life path number, others the repeating numbers you keep noticing (111, 444 and so on). There is no single agreed method; this is ours, shown in full. For reflection and entertainment — no outcome is promised or implied.';
+    $('an-working').textContent = working;
+    $('an-note').textContent = note;
     const res = $('an-result');
     res.classList.remove('hidden');
     res.scrollIntoView({ behavior: 'smooth' });
